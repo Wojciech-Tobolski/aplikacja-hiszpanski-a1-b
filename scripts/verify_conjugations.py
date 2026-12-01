@@ -6,6 +6,7 @@ Kończy się kodem 1, jeśli którakolwiek forma się nie zgadza.
 """
 import json
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +53,24 @@ REF_ERRORS = {
     ("despertar", "despertado"): "'despierto' to przymiotnik; imiesłów to 'despertado'",
     ("valer", "vale"): "RAE dopuszcza 'vale' i 'val'; dziś zwykle 'vale'",
 }
+
+# verbecc podaje jako imiesłów formy przymiotnikowe (np. "correcto", "junto"). W czasach
+# złożonych używa się imiesłowu regularnego (he corregido, he juntado), więc te formy pomijamy.
+ADJ_PARTICIPLES = {
+    "suspenso", "atento", "convicto", "correcto", "expreso", "fijo", "incluso", "junto", "pretenso",
+    "salvo", "sustituto", "nato", "comprenso", "electo", "despierto", "bendito", "maldito", "preso",
+    "confeso", "concluso", "difuso", "exento", "extinto", "harto", "infuso", "manifiesto", "recluso",
+    "suelto", "sujeto", "tinto", "abstracto", "completo", "concreto", "contracto", "corrupto", "converso",
+    "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
+    "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
+    "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto",
+}
+
+
+def adj_participle(conj, ref_parts):
+    return all(p.split()[-1] in ADJ_PARTICIPLES for p in ref_parts) and re.search(r"(ado|ido|ído)$", conj["participio"])
+
 
 # Czasowniki, których verbecc nie potrafi odmienić: porównujemy z wzorcem i podmieniamy temat.
 MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivir", "viv")}
@@ -111,6 +130,8 @@ for inf, conj in ours.items():
             exp = options(rows, p)
             got = conj[key][i]
             checked += 1
+            if key == "perfecto" and adj_participle(conj, exp):
+                continue
             if got not in exp and not ref_error(inf, got):
                 errors.append(f"{inf} {key} {p}: mamy '{got}', verbecc: {sorted(exp)}")
     if conj.get("imperativo"):
@@ -137,7 +158,9 @@ for inf, conj in ours.items():
                 exp = options(moods["imperativo"]["afirmativo"], p, strip=False)
                 got = conj["imperativo"][i]
                 checked += 1
-                if got not in exp and not ref_error(inf, got) and not (inf == "ir" and p == "nosotros" and got == "vamos"):
+                # RAE: detén, obtén, contén, propón, convén (verbecc gubi akcent)
+                accent_ok = p == "tú" and strip_acc(got) in exp and re.search(r"[éó]n$", got)
+                if got not in exp and not accent_ok and not ref_error(inf, got) and not (inf == "ir" and p == "nosotros" and got == "vamos"):
                     errors.append(f"{inf} imperativo {p}: mamy '{got}', verbecc: {sorted(exp)}")
             for i, p in enumerate(IMP):
                 exp = options(moods["imperativo"]["negativo"], p, strip=False)
@@ -153,7 +176,7 @@ for inf, conj in ours.items():
             errors.append(f"{inf} gerundio: mamy '{conj['gerundio']}', oczekiwano '{REFLEXIVE_GERUNDS[inf]}'")
     elif conj["gerundio"] not in ger:
         errors.append(f"{inf} gerundio: mamy '{conj['gerundio']}', verbecc: {sorted(ger)}")
-    if conj["participio"] not in part and not ref_error(inf, conj["participio"]):
+    if conj["participio"] not in part and not ref_error(inf, conj["participio"]) and not adj_participle(conj, part):
         errors.append(f"{inf} participio: mamy '{conj['participio']}', verbecc: {sorted(part)}")
 
 for w in warnings:

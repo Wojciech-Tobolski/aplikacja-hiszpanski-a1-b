@@ -28,6 +28,9 @@ for f in sorted((ROOT / "data-src").glob("*.txt")):
             errors.append(f"{f.name}:{n}: {len(parts)} pól zamiast 7: {line}")
             continue
         inf, pl, lvl, cat, irr_s, es, pl_ex = parts
+        if any(not x for x in (inf, pl, lvl, cat, es, pl_ex)) or "—" in line or not inf.isalpha():
+            errors.append(f"{f.name}:{n}: puste pole lub niepoprawny bezokolicznik: {line}")
+            continue
         if inf in have:
             skipped.append(inf)
             continue
