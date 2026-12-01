@@ -221,6 +221,14 @@ export function conjugate(verb) {
     })
   }
 
+  let ger = null
+  // -ñir, -llir, -ñer: po ñ/ll znika nieakcentowane i (riñó, gruñeron, riñendo)
+  const palatal = (f) => f.replace(/(ñ|ll)i(e|ó)/g, '$1$2')
+  if (/(ñ|ll)$/.test(stem) && ec === 'er') {
+    pret = pret.map(palatal)
+    if (!irr.ger) ger = null
+  }
+
   // subjuntivo imperfecto (-ra) z 3. os. l.mn. indefinido
   const raBase = pret[5].replace(/ron$/, '')
   const subjImperf = ['ra', 'ras', 'ra', 'ramos', 'rais', 'ran'].map((e, i) =>
@@ -228,11 +236,12 @@ export function conjugate(verb) {
   )
 
   // formy nieosobowe
-  let ger = irr.ger
+  if (!ger) ger = irr.ger
   if (!ger) {
     if (ec === 'ar') ger = stem + 'ando'
     else if (vowelStem || uir) ger = stem + 'yendo'
     else ger = weakStem + 'iendo'
+    if (/(ñ|ll)$/.test(stem)) ger = palatal(ger)
   }
   let part = irr.part
   if (!part) {

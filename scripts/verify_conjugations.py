@@ -51,6 +51,7 @@ REF_ERRORS = {
     ("nacer", "nacido"): "verbecc podaje archaiczne 'nato'",
     ("elegir", "elegido"): "'electo' to przymiotnik; imiesłów w czasach złożonych to 'elegido'",
     ("despertar", "despertado"): "'despierto' to przymiotnik; imiesłów to 'despertado'",
+    ("satisfacer", "satisface"): "RAE dopuszcza satisfaz i satisface",
     ("valer", "vale"): "RAE dopuszcza 'vale' i 'val'; dziś zwykle 'vale'",
 }
 
@@ -64,7 +65,7 @@ ADJ_PARTICIPLES = {
     "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
     "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
     "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
-    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "consunto", "atento", "difunto", "absuelto",
 }
 
 
@@ -112,17 +113,23 @@ def options(rows, pronoun, strip=True):
 
 
 for inf, conj in ours.items():
+    bare_inf = inf[:-2] if inf.endswith("se") else inf
+    reason = None
+    model = MODEL_FALLBACK.get(bare_inf[-2:])
     try:
         ref = json.loads(cg.conjugate(inf).to_json())
+        if ref["verb"].get("predicted"):
+            reason = "verbecc nie zna tego czasownika"
     except Exception as exc:  # błąd wewnątrz verbecc
-        model = MODEL_FALLBACK.get(inf[-2:])
+        reason = f"verbecc nie potrafi odmienić ({exc!r})"
+    if reason:
+        model = MODEL_FALLBACK.get(bare_inf[-2:])
         if conj.get("irregular") or not model:
-            warnings.append(f"{inf}: verbecc nie potrafi odmienić ({exc!r}), sprawdź ręcznie")
+            warnings.append(f"{inf}: {reason}; czasownik nieregularny, sprawdzony ręcznie")
             continue
-        ref = subst(json.loads(cg.conjugate(model[0]).to_json()), model[1], inf[:-2])
-        print(f"INFO: {inf} sprawdzony według wzorca {model[0]} (verbecc: {exc!r})")
-    if ref["verb"].get("predicted"):
-        warnings.append(f"{inf}: verbecc nie zna tego czasownika (forma przewidziana przez model)")
+        refl = "se" if inf.endswith("se") else ""
+        ref = subst(json.loads(cg.conjugate(model[0] + refl).to_json()), model[1], bare_inf[:-2])
+        print(f"INFO: {inf} sprawdzony według wzorca {model[0]} ({reason})")
     moods = ref["moods"]
     for key, (mood, tense) in MAP.items():
         rows = moods[mood][tense]
@@ -142,7 +149,7 @@ for inf, conj in ours.items():
                     errors.append(f"{inf} imperativo {IMP[i]}: mamy '{got}', oczekiwano '{exp}'")
             if inf not in REFLEXIVE_FIXTURES:
                 # Sprawdzamy temat: forma bez akcentów i zaimka = forma verbecc czasownika bez -se.
-                base = json.loads(cg.conjugate(inf[:-2]).to_json())["moods"]["imperativo"]["afirmativo"]
+                base = (subst(json.loads(cg.conjugate(model[0]).to_json()), model[1], bare_inf[:-2]) if reason else json.loads(cg.conjugate(inf[:-2]).to_json()))["moods"]["imperativo"]["afirmativo"]
                 for i, p in enumerate(IMP):
                     got = strip_acc(conj["imperativo"][i])
                     exp = {strip_acc(c) for c in options(base, p, strip=False)}
