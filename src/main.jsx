@@ -5,6 +5,9 @@ import { AuthProvider } from './lib/auth.jsx'
 import App from './App.jsx'
 import './styles.css'
 
+document.documentElement.dataset.theme =
+  localStorage.getItem('theme') || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <I18nProvider>

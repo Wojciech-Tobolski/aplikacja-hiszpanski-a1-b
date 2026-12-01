@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useI18n, LangSwitch } from '../i18n.jsx'
 import { useAuth } from '../lib/auth.jsx'
+import { ThemeToggle } from '../theme.jsx'
 
 export default function Login() {
   const { t } = useI18n()
@@ -24,9 +25,10 @@ export default function Login() {
       <div className="login-box card">
         <div className="login-head">
           <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width="56" height="56" />
-          <LangSwitch />
+          <div className="topbar-right"><ThemeToggle /><LangSwitch /></div>
         </div>
         <h1>{t('appName')}</h1>
+        <p className="muted">¡Hola! 👋</p>
         {!configured ? (
           <p className="error">{t('notConfigured')}</p>
         ) : (

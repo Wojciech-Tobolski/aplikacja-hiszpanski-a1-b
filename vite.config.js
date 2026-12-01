@@ -17,7 +17,7 @@ export default defineConfig({
         short_name: 'Español',
         description: 'Nauka hiszpańskich czasowników A1–B2',
         lang: 'pl',
-        theme_color: '#c2410c',
+        theme_color: '#e8590c',
         background_color: '#fff7ed',
         display: 'standalone',
         start_url: base,

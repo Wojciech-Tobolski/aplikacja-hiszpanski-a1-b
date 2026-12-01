@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useI18n, LangSwitch } from './i18n.jsx'
+import { ThemeToggle } from './theme.jsx'
 import { useAuth } from './lib/auth.jsx'
 import { useProgress } from './lib/progress.js'
 import Login from './components/Login.jsx'
@@ -14,7 +15,8 @@ export default function App() {
   const { t } = useI18n()
   const auth = useAuth()
   // Bez skonfigurowanego Supabase podgląd działa tylko lokalnie (npm run dev).
-  const user = auth.user ?? (!auth.configured && import.meta.env.DEV ? DEV_USER : null)
+  const devBypass = import.meta.env.DEV && (!auth.configured || import.meta.env.VITE_DEV_NOAUTH === '1')
+  const user = auth.user ?? (devBypass ? DEV_USER : null)
   const progressApi = useProgress(user)
   const [tab, setTab] = useState('verbs')
   const [verb, setVerb] = useState(null)
@@ -32,8 +34,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1 onClick={() => { setTab('verbs'); setVerb(null) }}>{t('appName')}</h1>
+        <h1 className="brand" onClick={() => { setTab('verbs'); setVerb(null) }}><span className="logo">Ñ</span>{t('appName')}</h1>
         <div className="topbar-right">
+          <ThemeToggle />
           <LangSwitch />
           {auth.user && (
             <button className="link" onClick={auth.signOut} title={auth.user.email}>
