@@ -65,7 +65,7 @@ ADJ_PARTICIPLES = {
     "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
     "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
     "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
-    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "consunto", "atento", "difunto", "absuelto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "consunto", "atento", "difunto", "absuelto",
 }
 
 
@@ -77,8 +77,14 @@ def adj_participle(conj, ref_parts):
 MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivir", "viv")}
 
 
+# verbecc podaje dla complacer archaiczne formy (plugo, plegue); współcześnie: complació, complazca.
+ARCHAIC_REF = {"complacer"}
+
+
 def ref_error(inf, got):
     inf = inf[:-2] if inf.endswith("se") else inf
+    if inf in ARCHAIC_REF and not got.split()[-1].endswith(("plugo", "pluguieron")):
+        return True
     return any(k[0] == inf and (got == k[1] or got.endswith(" " + k[1])) for k in REF_ERRORS)
 
 
@@ -173,7 +179,7 @@ for inf, conj in ours.items():
                 exp = options(moods["imperativo"]["negativo"], p, strip=False)
                 got = conj["imperativoNeg"][i]
                 checked += 1
-                if got not in exp:
+                if got not in exp and not ref_error(inf, got):
                     errors.append(f"{inf} imperativoNeg {p}: mamy '{got}', verbecc: {sorted(exp)}")
     ger = {c for r in moods["gerundio"]["gerundio"] for c in r["c"]}
     part = {c for r in moods["participo"]["participo"] for c in r["c"]}
