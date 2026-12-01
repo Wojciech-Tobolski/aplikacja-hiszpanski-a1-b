@@ -65,7 +65,7 @@ ADJ_PARTICIPLES = {
     "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
     "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
     "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
-    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "consunto", "atento", "difunto", "absuelto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "supreso", "compreso", "opreso", "impreso", "consunto", "atento", "difunto", "absuelto",
 }
 
 
@@ -79,10 +79,14 @@ MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivi
 
 # verbecc podaje dla complacer archaiczne formy (plugo, plegue); współcześnie: complació, complazca.
 ARCHAIC_REF = {"complacer"}
+# verbecc gubi obowiązkowe akcenty (RAE: prevés, prevé, previó); różnicę tylko w akcentach akceptujemy.
+ACCENT_REF = {"prever"}
 
 
 def ref_error(inf, got):
     inf = inf[:-2] if inf.endswith("se") else inf
+    if inf in ACCENT_REF:
+        return True
     if inf in ARCHAIC_REF and not got.split()[-1].endswith(("plugo", "pluguieron")):
         return True
     return any(k[0] == inf and (got == k[1] or got.endswith(" " + k[1])) for k in REF_ERRORS)
