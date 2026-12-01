@@ -65,7 +65,7 @@ ADJ_PARTICIPLES = {
     "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
     "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
     "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
-    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "supreso", "compreso", "opreso", "impreso", "consunto", "atento", "difunto", "absuelto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "supreso", "compreso", "opreso", "impreso", "consunto", "atento", "difunto", "absuelto", "ingerto",
 }
 
 
@@ -81,11 +81,15 @@ MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivi
 ARCHAIC_REF = {"complacer"}
 # verbecc gubi obowiązkowe akcenty (RAE: prevés, prevé, previó); różnicę tylko w akcentach akceptujemy.
 ACCENT_REF = {"prever"}
+# evacuar: RAE dopuszcza evacuo i evacúo; trzymamy się formy zalecanej (jak averiguar).
+ACCENT_REF.add("evacuar")
+# verbecc nie stosuje z>c przed e (priorizé zamiast prioricé) dla tego czasownika.
+ORTHO_REF = {"priorizar"}
 
 
 def ref_error(inf, got):
     inf = inf[:-2] if inf.endswith("se") else inf
-    if inf in ACCENT_REF:
+    if inf in ACCENT_REF or inf in ORTHO_REF:
         return True
     if inf in ARCHAIC_REF and not got.split()[-1].endswith(("plugo", "pluguieron")):
         return True
