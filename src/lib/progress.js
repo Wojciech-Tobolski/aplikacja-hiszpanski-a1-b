@@ -91,7 +91,9 @@ export function useProgress(user) {
     [update],
   )
 
-  return { progress, synced, rateCard, recordDrill, setStatus }
+  const setCurrentLesson = useCallback((id) => update((p) => ({ ...p, currentLesson: id })), [update])
+
+  return { progress, synced, rateCard, recordDrill, setStatus, setCurrentLesson }
 }
 
 export const isDue = (card) => !card || card.due <= Date.now()

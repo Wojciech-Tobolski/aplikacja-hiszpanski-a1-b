@@ -9,6 +9,7 @@ import VerbDetail from './components/VerbDetail.jsx'
 import Flashcards from './components/Flashcards.jsx'
 import Drill from './components/Drill.jsx'
 import Irregular from './components/Irregular.jsx'
+import Lessons from './components/Lessons.jsx'
 
 const DEV_USER = { id: 'dev', email: 'dev@localhost' }
 
@@ -19,7 +20,9 @@ export default function App() {
   const devBypass = import.meta.env.DEV && (!auth.configured || import.meta.env.VITE_DEV_NOAUTH === '1')
   const user = auth.user ?? (devBypass ? DEV_USER : null)
   const progressApi = useProgress(user)
-  const [tab, setTab] = useState('verbs')
+  const [tab, setTab] = useState('lessons')
+  const [lessonId, setLessonId] = useState(null)
+  const [cardsPreset, setCardsPreset] = useState(null)
   const [verb, setVerb] = useState(null)
   const [group, setGroup] = useState(null)
   const [preset, setPreset] = useState(null)
@@ -45,6 +48,7 @@ export default function App() {
   if (!user) return <Login />
 
   const tabs = [
+    ['lessons', '🎯', t('tabLessons')],
     ['verbs', '📚', t('tabVerbs')],
     ['irregular', '🔀', t('tabIrregular')],
     ['cards', '🃏', t('tabCards')],
@@ -54,7 +58,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1 className="brand" onClick={() => go('verbs')}><span className="logo">Ñ</span>{t('appName')}</h1>
+        <h1 className="brand" onClick={() => go('lessons')}><span className="logo">Ñ</span>{t('appName')}</h1>
         <div className="topbar-right">
           <ThemeToggle />
           <LangSwitch />
@@ -70,6 +74,16 @@ export default function App() {
           <VerbDetail verb={verb} progress={progressApi.progress} setStatus={progressApi.setStatus} onBack={back} onGroup={(id) => { setVerb(null); setGroup(id); setTab('irregular'); window.scrollTo(0, 0) }} />
         )}
         <div hidden={Boolean(verb)}>
+            {tab === 'lessons' && (
+              <Lessons
+                {...progressApi}
+                lessonId={lessonId}
+                setLessonId={(id) => { setLessonId(id); window.scrollTo(0, 0) }}
+                onOpenVerb={openVerb}
+                onCards={(verbs) => { setCardsPreset({ verbs, key: Date.now() }); go('cards') }}
+                onDrill={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
+              />
+            )}
             {tab === 'verbs' && <VerbList onOpen={openVerb} progress={progressApi.progress} setStatus={progressApi.setStatus} />}
             {tab === 'irregular' && (
               <Irregular
@@ -79,7 +93,7 @@ export default function App() {
                 onPractice={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
               />
             )}
-            {tab === 'cards' && <Flashcards {...progressApi} />}
+            {tab === 'cards' && <Flashcards key={cardsPreset?.key || 'cards'} {...progressApi} preset={cardsPreset} clearPreset={() => setCardsPreset(null)} />}
             {tab === 'drill' && <Drill key={preset?.key || 'drill'} {...progressApi} preset={preset} clearPreset={() => setPreset(null)} />}
         </div>
       </main>

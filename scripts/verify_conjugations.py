@@ -30,6 +30,8 @@ MAP = {
 
 # Formy rozkazujące czasowników zwrotnych (verbecc ich nie obsługuje poprawnie)
 REFLEXIVE_FIXTURES = {
+    "irse": ["vete", "váyase", "vámonos", "idos", "váyanse"],
+    "ponerse": ["ponte", "póngase", "pongámonos", "poneos", "pónganse"],
     "levantarse": ["levántate", "levántese", "levantémonos", "levantaos", "levántense"],
     "sentarse": ["siéntate", "siéntese", "sentémonos", "sentaos", "siéntense"],
     "vestirse": ["vístete", "vístase", "vistámonos", "vestíos", "vístanse"],
@@ -47,6 +49,8 @@ REF_ERRORS = {
     ("comprender", "comprendido"): "verbecc podaje archaiczne 'comprenso'",
     ("nacer", "nacido"): "verbecc podaje archaiczne 'nato'",
     ("elegir", "elegido"): "'electo' to przymiotnik; imiesłów w czasach złożonych to 'elegido'",
+    ("despertar", "despertado"): "'despierto' to przymiotnik; imiesłów to 'despertado'",
+    ("valer", "vale"): "RAE dopuszcza 'vale' i 'val'; dziś zwykle 'vale'",
 }
 
 # Czasowniki, których verbecc nie potrafi odmienić: porównujemy z wzorcem i podmieniamy temat.
@@ -54,6 +58,7 @@ MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivi
 
 
 def ref_error(inf, got):
+    inf = inf[:-2] if inf.endswith("se") else inf
     return any(k[0] == inf and (got == k[1] or got.endswith(" " + k[1])) for k in REF_ERRORS)
 
 
@@ -69,6 +74,11 @@ def subst(obj, old, new):
 
 cg = CompleteConjugator(lang="es")
 errors, warnings, checked = [], [], 0
+
+
+def strip_acc(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
 def strip_pronoun(form):
@@ -110,7 +120,18 @@ for inf, conj in ours.items():
                 if got != exp:
                     errors.append(f"{inf} imperativo {IMP[i]}: mamy '{got}', oczekiwano '{exp}'")
             if inf not in REFLEXIVE_FIXTURES:
-                warnings.append(f"{inf}: brak wzorca trybu rozkazującego dla czasownika zwrotnego")
+                # Sprawdzamy temat: forma bez akcentów i zaimka = forma verbecc czasownika bez -se.
+                base = json.loads(cg.conjugate(inf[:-2]).to_json())["moods"]["imperativo"]["afirmativo"]
+                for i, p in enumerate(IMP):
+                    got = strip_acc(conj["imperativo"][i])
+                    exp = {strip_acc(c) for c in options(base, p, strip=False)}
+                    clitic = ["te", "se", "nos", "os", "se"][i]
+                    cands = {e + clitic for e in exp} | {e[:-1] + clitic for e in exp}
+                    if inf == "irse" and p == "vosotros":
+                        cands.add("idos")
+                    checked += 1
+                    if got not in cands and not ref_error(inf, conj["imperativo"][i].replace(clitic, "", 1)):
+                        errors.append(f"{inf} imperativo {p}: mamy '{conj['imperativo'][i]}', temat verbecc: {sorted(exp)}")
         else:
             for i, p in enumerate(IMP):
                 exp = options(moods["imperativo"]["afirmativo"], p, strip=False)

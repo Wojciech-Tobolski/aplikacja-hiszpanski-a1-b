@@ -8,6 +8,14 @@ export const PERSONS = ['yo', 'tú', 'él/ella/usted', 'nosotros', 'vosotros', '
 export const REFL = ['me', 'te', 'se', 'nos', 'os', 'se']
 export const IMP_PERSONS = ['tú', 'usted', 'nosotros', 'vosotros', 'ustedes']
 
+export const TENSE_GROUPS = [
+  { id: 'present', tenses: ['presente'] },
+  { id: 'past', tenses: ['perfecto', 'indefinido', 'imperfecto'] },
+  { id: 'future', tenses: ['futuro', 'condicional'] },
+  { id: 'subj', tenses: ['subjuntivo', 'subjImperfecto'] },
+  { id: 'imp', tenses: ['imperativo', 'imperativoNeg'] },
+]
+
 export const TENSES = [
   { id: 'presente', level: 'A1' },
   { id: 'perfecto', level: 'A2' },
@@ -284,7 +292,7 @@ export function resolveIrr(verb, byInf) {
     irr[k] = k === 'stem' || typeof v === 'boolean' ? v : add(v)
   }
   // ten -> mantén, pon -> propón, ven -> convén (jednosylabowe na -n dostają akcent)
-  if (base.irr?.impTu && /^[^aeiou]*[aeiou]n$/.test(base.irr.impTu)) irr.impTu = prefix + base.irr.impTu.replace(/([aeiou])n$/, (m, v) => ACCENT[v] + 'n')
+  if (prefix && base.irr?.impTu && /^[^aeiou]*[aeiou]n$/.test(base.irr.impTu)) irr.impTu = prefix + base.irr.impTu.replace(/([aeiou])n$/, (m, v) => ACCENT[v] + 'n')
   return { ...verb, irr: { ...irr, ...(verb.irr || {}) } }
 }
 

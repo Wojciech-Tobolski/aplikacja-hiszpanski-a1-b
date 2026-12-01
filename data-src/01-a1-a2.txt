@@ -1,0 +1,109 @@
+# Partia 1: najczęstsze czasowniki A1–A2 (słownik frekwencyjny Daviesa, PCIC A1–A2)
+andar|chodzić, spacerować|A2|movimiento|pretStem:anduv|Anduvimos por la playa toda la tarde.|Spacerowaliśmy po plaży całe popołudnie.
+caber|mieścić się|B1|basicos|yo:quepo,pretStem:cup,fut:cabr,subjStem:quep|No cabe nada más en la maleta.|Nic więcej nie zmieści się do walizki.
+valer|być wartym, kosztować|A2|dinero|yo:valgo,fut:valdr,impTu:vale|¿Cuánto vale este piso?|Ile jest warte to mieszkanie?
+reír|śmiać się|A2|social|pres:río/ríes/ríe/reímos/reís/ríen,pret:reí/reíste/rió/reímos/reísteis/rieron,subj:ría/rías/ría/riamos/riáis/rían,ger:riendo,impTu:ríe|Nos reímos mucho con sus chistes.|Bardzo się śmialiśmy z jego żartów.
+sonreír|uśmiechać się|A2|social|like:reír|Sonríe, que te hacen una foto.|Uśmiechnij się, robią ci zdjęcie.
+freír|smażyć|B1|comida|like:reír,part:frito|Fríe las patatas en aceite de oliva.|Usmaż ziemniaki na oliwie.
+oler|pachnieć, wąchać|A2|salud|pres:huelo/hueles/huele/olemos/oléis/huelen,subj:huela/huelas/huela/olamos/oláis/huelan|¡Qué bien huele esta sopa!|Jak ładnie pachnie ta zupa!
+abrirse|otwierać się|B1|basicos|part:abierto|La puerta se abrió sola.|Drzwi otworzyły się same.
+contestar|odpowiadać|A1|comunicacion||No contesta al teléfono.|Nie odbiera telefonu.
+responder|odpowiadać|A2|comunicacion||Respondió a todas las preguntas.|Odpowiedział na wszystkie pytania.
+repetir|powtarzać|A1|comunicacion|e>i|¿Puede repetir, por favor?|Może pan powtórzyć?
+escribirse|pisać się, pisać do siebie|A2|comunicacion|part:escrito|¿Cómo se escribe tu apellido?|Jak się pisze twoje nazwisko?
+deletrear|literować|A1|comunicacion||¿Puedes deletrear tu nombre?|Możesz przeliterować swoje imię?
+saludar|witać, pozdrawiać|A1|social||Saluda a tus padres de mi parte.|Pozdrów ode mnie rodziców.
+despedirse|żegnać się|A2|social|e>i|Se despidió de todos en el aeropuerto.|Pożegnał się ze wszystkimi na lotnisku.
+conocerse|poznawać się|A2|social||Nos conocimos en la universidad.|Poznaliśmy się na studiach.
+casarse|brać ślub|A2|social||Se casaron el año pasado.|Pobrali się w zeszłym roku.
+divorciarse|rozwodzić się|B1|social||Mis tíos se divorciaron hace años.|Moje ciocia i wujek rozwiedli się lata temu.
+enamorarse|zakochiwać się|A2|social||Se enamoró de una chica de Sevilla.|Zakochał się w dziewczynie z Sewilli.
+besar|całować|A2|social||Le besó en la mejilla.|Pocałowała go w policzek.
+invitar|zapraszać|A1|social||Te invito a cenar.|Zapraszam cię na kolację.
+visitar|odwiedzać|A1|movimiento||Visitamos a mis abuelos cada domingo.|Co niedzielę odwiedzamy dziadków.
+celebrar|świętować|A2|social||Celebramos su cumpleaños en un restaurante.|Świętowaliśmy jego urodziny w restauracji.
+regalar|dawać w prezencie|A2|social||¿Qué le regalas a tu madre?|Co dajesz mamie w prezencie?
+agradecer|dziękować, być wdzięcznym|B1|social||Te agradezco mucho tu ayuda.|Bardzo dziękuję ci za pomoc.
+disculparse|przepraszać|B1|social||Se disculpó por llegar tarde.|Przeprosił za spóźnienie.
+perdonar|wybaczać|A2|social||Perdona, ¿dónde está el baño?|Przepraszam, gdzie jest łazienka?
+molestar|przeszkadzać|A2|social||¿Te molesta la música?|Przeszkadza ci muzyka?
+encantar|bardzo się podobać, uwielbiać|A1|mente||Me encanta el cine español.|Uwielbiam hiszpańskie kino.
+interesar|interesować|A2|mente||Me interesa mucho la historia.|Bardzo interesuje mnie historia.
+importar|mieć znaczenie, importować|A2|mente||No me importa esperar.|Nie przeszkadza mi czekanie.
+doler|boleć|A1|salud|o>ue|Me duele la cabeza.|Boli mnie głowa.
+preocuparse|martwić się|A2|mente||No te preocupes, todo saldrá bien.|Nie martw się, wszystko będzie dobrze.
+alegrarse|cieszyć się|B1|mente||Me alegro de verte.|Cieszę się, że cię widzę.
+enfadarse|złościć się|A2|mente||Se enfadó conmigo sin motivo.|Zezłościł się na mnie bez powodu.
+aburrirse|nudzić się|A2|mente||Los niños se aburren en casa.|Dzieci nudzą się w domu.
+cansarse|męczyć się|A2|salud||Me canso mucho subiendo escaleras.|Bardzo się męczę, wchodząc po schodach.
+sentirse|czuć się|A2|salud|e>ie|Hoy me siento mucho mejor.|Dziś czuję się dużo lepiej.
+llorar|płakać|A2|mente||El bebé llora toda la noche.|Dziecko płacze całą noc.
+odiar|nienawidzić|A2|mente||Odio levantarme temprano.|Nienawidzę wcześnie wstawać.
+amar|kochać|A2|mente||Ama a su familia por encima de todo.|Kocha swoją rodzinę ponad wszystko.
+desear|pragnąć, życzyć|A2|mente||Te deseo mucha suerte.|Życzę ci dużo szczęścia.
+soñar|śnić, marzyć|A2|mente|o>ue|Sueño con vivir en la playa.|Marzę o mieszkaniu przy plaży.
+imaginar|wyobrażać sobie|A2|mente||Imagina que estás en una isla.|Wyobraź sobie, że jesteś na wyspie.
+decidir|decydować|A2|mente||Decidimos quedarnos en casa.|Zdecydowaliśmy się zostać w domu.
+dudar|wątpić|B1|mente||Dudo que venga hoy.|Wątpię, żeby dziś przyszedł.
+equivocarse|mylić się|A2|mente||Perdón, me he equivocado de número.|Przepraszam, pomyliłem numer.
+acordarse|pamiętać, przypominać sobie|A2|mente|o>ue|¿Te acuerdas de mí?|Pamiętasz mnie?
+darse|zdać sobie (sprawę)|B1|mente|pres:doy/das/da/damos/dais/dan,pret:di/diste/dio/dimos/disteis/dieron,subj:dé/des/dé/demos/deis/den|No me di cuenta del error.|Nie zauważyłem błędu.
+despertarse|budzić się|A1|diario|e>ie|Me despierto a las siete.|Budzę się o siódmej.
+despertar|budzić (kogoś)|A2|diario|e>ie|Despiértame a las ocho, por favor.|Obudź mnie o ósmej, proszę.
+lavarse|myć się|A1|diario||Lávate las manos antes de comer.|Umyj ręce przed jedzeniem.
+lavar|myć, prać|A1|casa||Lavo la ropa los domingos.|Piorę ubrania w niedziele.
+peinarse|czesać się|A1|diario||Se peina delante del espejo.|Czesze się przed lustrem.
+afeitarse|golić się|A1|diario||Mi padre se afeita cada mañana.|Mój tata goli się każdego ranka.
+maquillarse|malować się|A2|diario||Se maquilla en el autobús.|Maluje się w autobusie.
+cepillarse|szczotkować (zęby, włosy)|A1|diario||Me cepillo los dientes tres veces al día.|Myję zęby trzy razy dziennie.
+bañarse|kąpać się|A1|diario||Los niños se bañan en el mar.|Dzieci kąpią się w morzu.
+quitarse|zdejmować (z siebie)|A2|diario||Quítate los zapatos, por favor.|Zdejmij buty, proszę.
+ponerse|zakładać, stawać się|A2|diario|like:poner|Ponte el abrigo, hace frío.|Załóż płaszcz, jest zimno.
+irse|iść sobie, wyjeżdżać|A2|movimiento|like:ir|Me voy a casa.|Idę do domu.
+quedarse|zostawać|A2|diario||Hoy me quedo en casa.|Dziś zostaję w domu.
+dormirse|zasypiać|A2|diario|o>ue|Me dormí viendo la tele.|Zasnąłem, oglądając telewizję.
+almorzar|jeść obiad, drugie śniadanie|A1|comida|o>ue|Almorzamos a la una.|Jemy obiad o pierwszej.
+merendar|jeść podwieczorek|A2|comida|e>ie|Los niños meriendan un bocadillo.|Dzieci jedzą na podwieczorek kanapkę.
+probar|próbować, przymierzać|A1|comida|o>ue|¿Puedo probarme estos pantalones?|Mogę przymierzyć te spodnie?
+pedirse|zamawiać sobie|B1|comida|e>i|Me pido una cerveza.|Zamawiam sobie piwo.
+preparar|przygotowywać|A1|comida||Preparo la cena para todos.|Przygotowuję kolację dla wszystkich.
+cortar|ciąć, kroić|A1|comida||Corta el pan, por favor.|Pokrój chleb, proszę.
+calentar|podgrzewać|A2|comida|e>ie|Calienta la leche en el microondas.|Podgrzej mleko w mikrofalówce.
+hervir|gotować (się), wrzeć|B1|comida|e>ie|El agua ya está hirviendo.|Woda już się gotuje.
+mezclar|mieszać|A2|comida||Mezcla la harina con los huevos.|Wymieszaj mąkę z jajkami.
+añadir|dodawać|A2|comida||Añade un poco de sal.|Dodaj trochę soli.
+servirse|nakładać sobie|B1|comida|e>i|Sírvete más ensalada.|Nałóż sobie więcej sałatki.
+vender|sprzedawać|A1|dinero||Venden fruta en esa tienda.|W tym sklepie sprzedają owoce.
+gastar|wydawać (pieniądze)|A2|dinero||Gasto mucho en ropa.|Dużo wydaję na ubrania.
+ahorrar|oszczędzać|A2|dinero||Estoy ahorrando para un coche.|Oszczędzam na samochód.
+cobrar|pobierać opłatę, zarabiać|B1|dinero||¿Me cobra, por favor?|Mogę zapłacić? (Poproszę rachunek.)
+devolver|oddawać, zwracać|A2|dinero|like:volver|Quiero devolver esta camisa.|Chcę zwrócić tę koszulę.
+cambiarse|przebierać się|A2|diario||Me cambio de ropa y salimos.|Przebiorę się i wychodzimy.
+alquilar|wynajmować|A2|casa||Alquilamos un piso en el centro.|Wynajmujemy mieszkanie w centrum.
+mudarse|przeprowadzać się|A2|casa||Nos mudamos a Barcelona en verano.|Latem przeprowadzamy się do Barcelony.
+ordenar|porządkować|A2|casa||Ordena tu habitación.|Posprzątaj swój pokój.
+planchar|prasować|A2|casa||No me gusta planchar.|Nie lubię prasować.
+fregar|zmywać, myć (podłogę)|A2|casa|e>ie|¿Quién friega los platos hoy?|Kto dziś zmywa naczynia?
+barrer|zamiatać|A2|casa||Barre la cocina, por favor.|Zamieć kuchnię, proszę.
+tirar|wyrzucać, rzucać, ciągnąć|A2|casa||Tira la basura, por favor.|Wyrzuć śmieci, proszę.
+encender|włączać, zapalać|A2|casa|e>ie|Enciende la luz.|Zapal światło.
+apagar|wyłączać, gasić|A2|casa||Apaga la tele, es tarde.|Wyłącz telewizor, jest późno.
+subir|wchodzić, podnosić się|A1|movimiento||Subimos al quinto piso en ascensor.|Wjechaliśmy windą na piąte piętro.
+bajar|schodzić, wysiadać, obniżać|A1|movimiento||Bajo en la próxima parada.|Wysiadam na następnym przystanku.
+caminar|chodzić, iść pieszo|A1|movimiento||Camino una hora cada día.|Codziennie chodzę godzinę.
+pasear|spacerować|A1|ocio||Paseamos por el parque.|Spacerujemy po parku.
+nadar|pływać|A1|ocio||Nado en la piscina los martes.|We wtorki pływam na basenie.
+cruzar|przechodzić (przez)|A2|movimiento||Cruza la calle con cuidado.|Przechodź przez ulicę ostrożnie.
+girar|skręcać, obracać|A2|movimiento||Gira a la derecha en el semáforo.|Skręć w prawo na światłach.
+parar|zatrzymywać (się)|A2|movimiento||El autobús para aquí.|Autobus zatrzymuje się tutaj.
+aparcar|parkować|A2|movimiento||No puedes aparcar aquí.|Nie możesz tu parkować.
+volar|latać|A2|movimiento|o>ue|Volamos a Madrid el lunes.|W poniedziałek lecimy do Madrytu.
+reservar|rezerwować|A2|movimiento||He reservado una mesa para dos.|Zarezerwowałem stolik dla dwóch osób.
+perderse|gubić się|A2|movimiento|e>ie|Nos perdimos en el centro de Roma.|Zgubiliśmy się w centrum Rzymu.
+acercarse|zbliżać się|B1|movimiento||Acércate, quiero decirte algo.|Podejdź, chcę ci coś powiedzieć.
+alejarse|oddalać się|B1|movimiento||No te alejes de mí.|Nie oddalaj się ode mnie.
+moverse|ruszać się|A2|movimiento|o>ue|No te muevas, voy a hacer la foto.|Nie ruszaj się, zrobię zdjęcie.
+mover|przesuwać, ruszać|A2|movimiento|o>ue|Ayúdame a mover el sofá.|Pomóż mi przesunąć kanapę.
+empujar|pchać|B1|movimiento||Empuja la puerta para abrir.|Pchnij drzwi, żeby otworzyć.
+coger|brać, łapać|A2|movimiento||Cojo el autobús a las ocho.|Łapię autobus o ósmej.
+recoger|odbierać, zbierać, sprzątać|A2|casa||Recojo a los niños del colegio.|Odbieram dzieci ze szkoły.

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n.jsx'
-import { TENSES, diffParts } from '../lib/conjugate.js'
-import { CATEGORIES } from '../data/index.js'
+import { TENSES, TENSE_GROUPS, diffParts } from '../lib/conjugate.js'
+import { CATEGORIES, LEVELS } from '../data/index.js'
 import { GROUPS } from '../data/irregular.js'
 import { TENSE_NAMES } from '../i18n.jsx'
 import ConjTable from './ConjTable.jsx'
@@ -10,11 +10,18 @@ import { getStatus } from '../lib/progress.js'
 
 export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus }) {
   const { t, lang } = useI18n()
-  const [tense, setTense] = useState('all')
+  const [grp, setGrp] = useState('all')
+  const [maxLvl, setMaxLvlState] = useState(() => localStorage.getItem('maxLevel') || 'B2')
+  const setMaxLvl = (l) => {
+    setMaxLvlState(l)
+    localStorage.setItem('maxLevel', l)
+  }
   const c = verb.conj
   const groups = GROUPS.filter((g) => g.match(verb))
   const [pa, pm, pb] = diffParts(c.participio, verb.regular?.participio)
-  const shown = TENSES.filter(({ id }) => c[id] && (tense === 'all' || tense === id))
+  const levelOf = Object.fromEntries(TENSES.map((x) => [x.id, x.level]))
+  const allowed = (id) => c[id] && LEVELS.indexOf(levelOf[id]) <= LEVELS.indexOf(maxLvl)
+  const groups2 = TENSE_GROUPS.map((g) => ({ ...g, tenses: g.tenses.filter(allowed) })).filter((g) => g.tenses.length)
 
   return (
     <section>
@@ -48,16 +55,29 @@ export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus 
         </ul>
       </div>
 
+      <div className="card level-pick">
+        <span className="small"><b>{t('upToLevel')}</b></span>
+        <div className="seg-mini">
+          {LEVELS.map((l) => (
+            <button key={l} className={maxLvl === l ? 'active' : ''} onClick={() => setMaxLvl(l)}>{l}</button>
+          ))}
+        </div>
+      </div>
       <div className="chips scroll-x sticky-chips">
-        <button className={`chip ${tense === 'all' ? 'on' : ''}`} onClick={() => setTense('all')}>{t('allTenses')}</button>
-        {TENSES.filter(({ id }) => c[id]).map(({ id }) => (
-          <button key={id} className={`chip ${tense === id ? 'on' : ''}`} onClick={() => setTense(id)}>{TENSE_NAMES[id].es}</button>
+        <button className={`chip ${grp === 'all' ? 'on' : ''}`} onClick={() => setGrp('all')}>{t('allTenses')}</button>
+        {groups2.map((g) => (
+          <button key={g.id} className={`chip ${grp === g.id ? 'on' : ''}`} onClick={() => setGrp(g.id)}>{t(`tg_${g.id}`)}</button>
         ))}
       </div>
       {c.irregular && <p className="muted small legend"><mark>abc</mark> {t('irrLegend')}</p>}
-      <div className="tense-grid">
-        {shown.map(({ id, level }) => <ConjTable key={id} verb={verb} tense={id} level={level} />)}
-      </div>
+      {groups2.filter((g) => grp === 'all' || grp === g.id).map((g) => (
+        <div key={g.id}>
+          <h3 className="section-title">{t(`tg_${g.id}`)}</h3>
+          <div className="tense-grid">
+            {g.tenses.map((id) => <ConjTable key={id} verb={verb} tense={id} level={levelOf[id]} />)}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }

@@ -6,4 +6,10 @@ export const CATEGORIES = {
   diario: { pl: 'Codzienność', es: 'Vida diaria', icon: '🏠' },
   comida: { pl: 'Jedzenie i zakupy', es: 'Comida y compras', icon: '🍅' },
   trabajo: { pl: 'Praca i nauka', es: 'Trabajo y estudios', icon: '💼' },
+  casa: { pl: 'Dom i obowiązki', es: 'Casa y tareas', icon: '🧹' },
+  salud: { pl: 'Zdrowie i ciało', es: 'Salud y cuerpo', icon: '🩺' },
+  social: { pl: 'Ludzie i relacje', es: 'Personas y relaciones', icon: '🤝' },
+  ocio: { pl: 'Czas wolny i sport', es: 'Ocio y deporte', icon: '⚽' },
+  naturaleza: { pl: 'Przyroda i pogoda', es: 'Naturaleza y tiempo', icon: '🌿' },
+  dinero: { pl: 'Pieniądze i urzędy', es: 'Dinero y trámites', icon: '💶' },
 }

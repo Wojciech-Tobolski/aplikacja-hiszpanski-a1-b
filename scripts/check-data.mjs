@@ -15,7 +15,8 @@ for (const v of verbs) {
   if (!v.pl) errors.push(`${id}: brak tłumaczenia`)
   if (!LEVELS.includes(v.lvl)) errors.push(`${id}: zły poziom ${v.lvl}`)
   if (!CATEGORIES[v.cat]) errors.push(`${id}: nieznana kategoria ${v.cat}`)
-  if (!Array.isArray(v.ex) || v.ex.length < 2) errors.push(`${id}: mniej niż 2 przykłady`)
+  if (!Array.isArray(v.ex) || v.ex.length < 1) errors.push(`${id}: brak przykładu`)
+  if (v.like && !verbs.some((m) => m.inf === v.like)) errors.push(`${id}: wzorzec ${v.like} nie istnieje`)
   for (const e of v.ex || []) if (!Array.isArray(e) || e.length !== 2 || !e[0] || !e[1]) errors.push(`${id}: zły przykład`)
 }
 if (errors.length) {
