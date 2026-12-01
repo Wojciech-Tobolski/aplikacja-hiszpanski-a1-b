@@ -6,8 +6,8 @@ import { TENSES, IMP_PERSONS } from '../lib/conjugate.js'
 const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ')
 const pick = (a) => a[Math.floor(Math.random() * a.length)]
 
-function makeTask(levels, tenses) {
-  const verbs = VERBS.filter((v) => levels.includes(v.lvl))
+function makeTask(levels, tenses, only) {
+  const verbs = VERBS.filter((v) => levels.includes(v.lvl) && (!only || only.includes(v.inf)))
   for (let n = 0; n < 50; n++) {
     const v = pick(verbs.length ? verbs : VERBS)
     const tense = pick(tenses)
@@ -21,11 +21,12 @@ function makeTask(levels, tenses) {
   return null
 }
 
-export default function Drill({ progress, recordDrill }) {
+export default function Drill({ progress, recordDrill, preset, clearPreset }) {
   const { t, lang } = useI18n()
-  const [levels, setLevels] = useState(['A1', 'A2'])
-  const [tenses, setTenses] = useState(['presente'])
-  const [task, setTask] = useState(() => makeTask(['A1', 'A2'], ['presente']))
+  const only = preset?.verbs || null
+  const [levels, setLevels] = useState(preset ? LEVELS : ['A1', 'A2'])
+  const [tenses, setTenses] = useState(preset?.tense ? [preset.tense] : ['presente'])
+  const [task, setTask] = useState(() => makeTask(preset ? LEVELS : ['A1', 'A2'], preset?.tense ? [preset.tense] : ['presente'], only))
   const [value, setValue] = useState('')
   const [result, setResult] = useState(null)
   const input = useRef(null)
@@ -40,7 +41,7 @@ export default function Drill({ progress, recordDrill }) {
   }
 
   function next(lv = levels, ts = tenses) {
-    setTask(makeTask(lv, ts))
+    setTask(makeTask(lv, ts, only))
     setValue('')
     setResult(null)
     setTimeout(() => input.current?.focus(), 0)
@@ -62,6 +63,12 @@ export default function Drill({ progress, recordDrill }) {
   return (
     <section>
       <div className="card">
+        {only && (
+          <p className="small">
+            <span className="badge warn">{t('onlyGroup', only.length)}</span>{' '}
+            <button className="link" onClick={clearPreset}>{t('allVerbs')}</button>
+          </p>
+        )}
         <p className="small"><b>{t('tensesToPractice')}</b></p>
         <div className="chips">
           {LEVELS.map((l) => (

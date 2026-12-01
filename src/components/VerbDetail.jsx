@@ -1,11 +1,21 @@
-import { useI18n, TENSE_NAMES } from '../i18n.jsx'
-import { TENSES, IMP_PERSONS } from '../lib/conjugate.js'
+import { useState } from 'react'
+import { useI18n } from '../i18n.jsx'
+import { TENSES, diffParts } from '../lib/conjugate.js'
 import { CATEGORIES } from '../data/index.js'
+import { GROUPS } from '../data/irregular.js'
+import { TENSE_NAMES } from '../i18n.jsx'
+import ConjTable from './ConjTable.jsx'
+import StatusPicker from './StatusPicker.jsx'
+import { getStatus } from '../lib/progress.js'
 
-export default function VerbDetail({ verb, onBack }) {
+export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus }) {
   const { t, lang } = useI18n()
+  const [tense, setTense] = useState('all')
   const c = verb.conj
-  const persons = t('persons')
+  const groups = GROUPS.filter((g) => g.match(verb))
+  const [pa, pm, pb] = diffParts(c.participio, verb.regular?.participio)
+  const shown = TENSES.filter(({ id }) => c[id] && (tense === 'all' || tense === id))
+
   return (
     <section>
       <button className="link" onClick={onBack}>{t('back')}</button>
@@ -17,8 +27,17 @@ export default function VerbDetail({ verb, onBack }) {
           {c.irregular && <span className="badge warn">{t('irregular')}</span>}
           {c.reflexive && <span className="badge">{t('reflexive')}</span>}
         </p>
-        <p className="small"><b>{t('gerund')}:</b> {c.gerundio} · <b>{t('participle')}:</b> {c.participio}</p>
+        <p className="small"><b>{t('gerund')}:</b> {c.gerundio} · <b>{t('participle')}:</b> {pa}{pm && <mark>{pm}</mark>}{pb}</p>
+        {groups.length > 0 && (
+          <div className="chips">
+            {groups.map((g) => (
+              <button key={g.id} className="chip on-hero" onClick={() => onGroup?.(g.id)}>{g[lang].title}</button>
+            ))}
+          </div>
+        )}
       </div>
+
+      <StatusPicker status={getStatus(progress, verb.inf)} onChange={(s) => setStatus(verb.inf, s)} />
 
       <div className="card">
         <h3>{t('examples')}</h3>
@@ -29,26 +48,15 @@ export default function VerbDetail({ verb, onBack }) {
         </ul>
       </div>
 
+      <div className="chips scroll-x sticky-chips">
+        <button className={`chip ${tense === 'all' ? 'on' : ''}`} onClick={() => setTense('all')}>{t('allTenses')}</button>
+        {TENSES.filter(({ id }) => c[id]).map(({ id }) => (
+          <button key={id} className={`chip ${tense === id ? 'on' : ''}`} onClick={() => setTense(id)}>{TENSE_NAMES[id].es}</button>
+        ))}
+      </div>
+      {c.irregular && <p className="muted small legend"><mark>abc</mark> {t('irrLegend')}</p>}
       <div className="tense-grid">
-        {TENSES.filter(({ id }) => c[id]).map(({ id, level }) => {
-          const isImp = id.startsWith('imperativo')
-          const labels = isImp ? IMP_PERSONS : persons
-          return (
-            <div className="card tense" key={id}>
-              <h3>
-                {TENSE_NAMES[id].es} <span className={`badge lvl-${level}`}>{level}</span>
-              </h3>
-              {lang === 'pl' && <p className="muted small">{TENSE_NAMES[id].pl}</p>}
-              <table>
-                <tbody>
-                  {c[id].map((form, i) => (
-                    <tr key={i}><td className="muted">{labels[i]}</td><td>{form}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )
-        })}
+        {shown.map(({ id, level }) => <ConjTable key={id} verb={verb} tense={id} level={level} />)}
       </div>
     </section>
   )

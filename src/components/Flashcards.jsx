@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n.jsx'
 import { VERBS, CATEGORIES, LEVELS } from '../data/index.js'
-import { isDue, isKnown } from '../lib/progress.js'
+import { isDue, getStatus } from '../lib/progress.js'
 
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5)
 
@@ -15,8 +15,10 @@ export default function Flashcards({ progress, rateCard }) {
 
   const deckVerbs = useMemo(() => {
     const [kind, val] = deck.split(':')
+    if (kind === 'st') return VERBS.filter((v) => getStatus(progress, v.inf) === val)
     return VERBS.filter((v) => (kind === 'cat' ? v.cat === val : v.lvl === val))
-  }, [deck])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deck, round])
 
   // Talia na rundę: najpierw karty do powtórki, potem reszta.
   const queue = useMemo(() => {
@@ -25,7 +27,7 @@ export default function Flashcards({ progress, rateCard }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deckVerbs, round])
 
-  const known = deckVerbs.filter((v) => isKnown(progress.cards[v.inf])).length
+  const known = deckVerbs.filter((v) => getStatus(progress, v.inf) === 'known').length
   const card = queue[i]
 
   function answer(knew) {
@@ -45,6 +47,8 @@ export default function Flashcards({ progress, rateCard }) {
       <div className="filters">
         <label className="small">{t('deck')}
           <select value={deck} onChange={(e) => reset(e.target.value)}>
+            <option value="st:new">○ {t('st_new')}</option>
+            <option value="st:learning">… {t('st_learning')}</option>
             {Object.entries(CATEGORIES).map(([id, c]) => <option key={id} value={`cat:${id}`}>{c.icon} {c[lang]}</option>)}
             {LEVELS.map((l) => <option key={l} value={`lvl:${l}`}>{l}</option>)}
           </select>

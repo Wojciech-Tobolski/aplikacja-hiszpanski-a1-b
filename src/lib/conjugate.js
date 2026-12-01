@@ -267,3 +267,55 @@ export function conjugate(verb) {
 
   return { ...forms, irregular: Boolean(verb.irr), imperativo: imp, imperativoNeg: impNeg, gerundio: ger, participio: part, reflexive }
 }
+
+// --- czasowniki pochodne: {"inf":"mantener","like":"tener"} --------------
+// Kopiuje nieregularności wzorca i dokleja przedrostek (man-tengo, man-tuv-).
+export function resolveIrr(verb, byInf) {
+  if (!verb.like) return verb
+  const model = byInf[verb.like]
+  if (!model) throw new Error(`${verb.inf}: nieznany wzorzec ${verb.like}`)
+  const base = resolveIrr(model, byInf)
+  const strip = (s) => s.replace(/se$/, '')
+  const prefix = strip(verb.inf).slice(0, strip(verb.inf).length - strip(base.inf).length)
+  if (!strip(verb.inf).endsWith(strip(base.inf))) throw new Error(`${verb.inf} nie kończy się na ${base.inf}`)
+  const add = (v) => (Array.isArray(v) ? v.map(add) : typeof v === 'string' ? prefix + v : v)
+  const irr = {}
+  for (const [k, v] of Object.entries(base.irr || {})) {
+    irr[k] = k === 'stem' || typeof v === 'boolean' ? v : add(v)
+  }
+  // ten -> mantén, pon -> propón, ven -> convén (jednosylabowe na -n dostają akcent)
+  if (base.irr?.impTu && /^[^aeiou]*[aeiou]n$/.test(base.irr.impTu)) irr.impTu = prefix + base.irr.impTu.replace(/([aeiou])n$/, (m, v) => ACCENT[v] + 'n')
+  return { ...verb, irr: { ...irr, ...(verb.irr || {}) } }
+}
+
+// --- formy "jak gdyby regularne" do podświetlania nieregularności ---------
+const MODELS = { ar: 'hablar', er: 'comer', ir: 'vivir', ír: 'vivir' }
+export function regularForms(inf) {
+  const reflexive = inf.endsWith('se')
+  const bare = reflexive ? inf.slice(0, -2) : inf
+  const model = MODELS[bare.slice(-2)]
+  const c = conjugate({ inf: model + (reflexive ? 'se' : '') })
+  const from = model.slice(0, -2)
+  const to = bare.slice(0, -2)
+  const sub = (f) => f.replace(new RegExp(`(^|\\s)${from}`), `$1${to}`)
+  const out = {}
+  for (const k of ['presente', 'indefinido', 'imperfecto', 'futuro', 'condicional', 'subjuntivo', 'subjImperfecto', 'perfecto']) out[k] = c[k].map(sub)
+  out.participio = sub(c.participio)
+  return out
+}
+
+// Dzieli formę na [przed, różnica, po] względem formy regularnej.
+export function diffParts(form, regular) {
+  if (!regular || form === regular) return [form, '', '']
+  let a = 0
+  while (a < form.length && form[a] === regular[a]) a++
+  let b = 0
+  while (b < form.length - a && b < regular.length - a && form[form.length - 1 - b] === regular[regular.length - 1 - b]) b++
+  let end = form.length - b
+  // tienes: podświetl całe "ie", nie tylko "i"
+  if (/^[aeiouáéíóú]$/.test(form.slice(a, end))) {
+    while (a > 0 && isVowel(form[a - 1])) a--
+    while (end < form.length && isVowel(form[end])) end++
+  }
+  return [form.slice(0, a), form.slice(a, end), form.slice(end)]
+}
