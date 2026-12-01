@@ -31,8 +31,9 @@ Pola `irr`: `stem` (e>ie, o>ue, e>i, u>ue, i>ie), `yo`, `pres`, `pret`, `pretSte
 ## Konfiguracja (jednorazowo)
 
 1. **Supabase**: utwórz projekt, w *Authentication → Sign In / Providers* wyłącz *Allow new users to sign up*. W *SQL Editor* uruchom `supabase/schema.sql`. W *Authentication → Users → Add user* dodaj konta (zaznacz *Auto Confirm User*).
-2. **GitHub**: w *Settings → Secrets and variables → Actions → Variables* dodaj `VITE_SUPABASE_URL` i `VITE_SUPABASE_ANON_KEY`. W *Settings → Pages* ustaw *Source: GitHub Actions*.
-3. Każdy push do `main` buduje i publikuje stronę.
+2. **Adres i klucz anon** są w `src/config.js` (jawne z założenia; można je nadpisać zmiennymi repo `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`).
+3. **GitHub**: w *Settings → Pages* ustaw *Source: GitHub Actions*.
+4. Każdy push do `main` buduje i publikuje stronę.
 
 Lokalnie: `cp .env.example .env.local`, uzupełnij, `npm install`, `npm run dev`. Bez danych Supabase `npm run dev` pokazuje aplikację bez logowania (tylko lokalnie; zbudowana strona bez konfiguracji nie wpuści nikogo).
 

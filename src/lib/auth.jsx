@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+const url = SUPABASE_URL
+const key = SUPABASE_ANON_KEY
 
 // Klucz "anon/publishable" jest publiczny z założenia. Dostęp do danych chroni
 // Row Level Security w bazie (patrz supabase/schema.sql), a rejestracja jest wyłączona.
