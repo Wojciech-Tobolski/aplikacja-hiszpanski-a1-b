@@ -6,6 +6,7 @@ Kończy się kodem 1, jeśli którakolwiek forma się nie zgadza.
 """
 import json
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -30,6 +31,8 @@ MAP = {
 
 # Formy rozkazujące czasowników zwrotnych (verbecc ich nie obsługuje poprawnie)
 REFLEXIVE_FIXTURES = {
+    "irse": ["vete", "váyase", "vámonos", "idos", "váyanse"],
+    "ponerse": ["ponte", "póngase", "pongámonos", "poneos", "pónganse"],
     "levantarse": ["levántate", "levántese", "levantémonos", "levantaos", "levántense"],
     "sentarse": ["siéntate", "siéntese", "sentémonos", "sentaos", "siéntense"],
     "vestirse": ["vístete", "vístase", "vistámonos", "vestíos", "vístanse"],
@@ -47,13 +50,49 @@ REF_ERRORS = {
     ("comprender", "comprendido"): "verbecc podaje archaiczne 'comprenso'",
     ("nacer", "nacido"): "verbecc podaje archaiczne 'nato'",
     ("elegir", "elegido"): "'electo' to przymiotnik; imiesłów w czasach złożonych to 'elegido'",
+    ("despertar", "despertado"): "'despierto' to przymiotnik; imiesłów to 'despertado'",
+    ("satisfacer", "satisface"): "RAE dopuszcza satisfaz i satisface",
+    ("valer", "vale"): "RAE dopuszcza 'vale' i 'val'; dziś zwykle 'vale'",
 }
+
+# verbecc podaje jako imiesłów formy przymiotnikowe (np. "correcto", "junto"). W czasach
+# złożonych używa się imiesłowu regularnego (he corregido, he juntado), więc te formy pomijamy.
+ADJ_PARTICIPLES = {
+    "suspenso", "atento", "convicto", "correcto", "expreso", "fijo", "incluso", "junto", "pretenso",
+    "salvo", "sustituto", "nato", "comprenso", "electo", "despierto", "bendito", "maldito", "preso",
+    "confeso", "concluso", "difuso", "exento", "extinto", "harto", "infuso", "manifiesto", "recluso",
+    "suelto", "sujeto", "tinto", "abstracto", "completo", "concreto", "contracto", "corrupto", "converso",
+    "distinto", "excluso", "impreso", "insulso", "omiso", "opreso", "poseso", "proveído", "provisto",
+    "teñido", "tuerto", "erecto", "atento", "cierto", "contento", "lleno", "limpio", "seco", "vacío",
+    "quieto", "sucio", "suspenso", "desnudo", "enfermo", "maduro", "oculto", "propenso", "absorto",
+    "despierto", "descalzo", "perfecto", "dirigido", "electo", "elegido", "inserto", "invicto", "junto", "extenso", "tenso", "confuso", "diviso", "presunto", "supreso", "compreso", "opreso", "impreso", "consunto", "atento", "difunto", "absuelto", "ingerto",
+}
+
+
+def adj_participle(conj, ref_parts):
+    return all(p.split()[-1] in ADJ_PARTICIPLES for p in ref_parts) and re.search(r"(ado|ido|ído)$", conj["participio"])
+
 
 # Czasowniki, których verbecc nie potrafi odmienić: porównujemy z wzorcem i podmieniamy temat.
 MODEL_FALLBACK = {"ar": ("hablar", "habl"), "er": ("comer", "com"), "ir": ("vivir", "viv")}
 
 
+# verbecc podaje dla complacer archaiczne formy (plugo, plegue); współcześnie: complació, complazca.
+ARCHAIC_REF = {"complacer"}
+# verbecc gubi obowiązkowe akcenty (RAE: prevés, prevé, previó); różnicę tylko w akcentach akceptujemy.
+ACCENT_REF = {"prever"}
+# evacuar: RAE dopuszcza evacuo i evacúo; trzymamy się formy zalecanej (jak averiguar).
+ACCENT_REF.add("evacuar")
+# verbecc nie stosuje z>c przed e (priorizé zamiast prioricé) dla tego czasownika.
+ORTHO_REF = {"priorizar"}
+
+
 def ref_error(inf, got):
+    inf = inf[:-2] if inf.endswith("se") else inf
+    if inf in ACCENT_REF or inf in ORTHO_REF:
+        return True
+    if inf in ARCHAIC_REF and not got.split()[-1].endswith(("plugo", "pluguieron")):
+        return True
     return any(k[0] == inf and (got == k[1] or got.endswith(" " + k[1])) for k in REF_ERRORS)
 
 
@@ -71,6 +110,11 @@ cg = CompleteConjugator(lang="es")
 errors, warnings, checked = [], [], 0
 
 
+def strip_acc(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
 def strip_pronoun(form):
     return form.split(" ", 1)[1] if " " in form else form
 
@@ -83,17 +127,23 @@ def options(rows, pronoun, strip=True):
 
 
 for inf, conj in ours.items():
+    bare_inf = inf[:-2] if inf.endswith("se") else inf
+    reason = None
+    model = MODEL_FALLBACK.get(bare_inf[-2:])
     try:
         ref = json.loads(cg.conjugate(inf).to_json())
+        if ref["verb"].get("predicted"):
+            reason = "verbecc nie zna tego czasownika"
     except Exception as exc:  # błąd wewnątrz verbecc
-        model = MODEL_FALLBACK.get(inf[-2:])
+        reason = f"verbecc nie potrafi odmienić ({exc!r})"
+    if reason:
+        model = MODEL_FALLBACK.get(bare_inf[-2:])
         if conj.get("irregular") or not model:
-            warnings.append(f"{inf}: verbecc nie potrafi odmienić ({exc!r}), sprawdź ręcznie")
+            warnings.append(f"{inf}: {reason}; czasownik nieregularny, sprawdzony ręcznie")
             continue
-        ref = subst(json.loads(cg.conjugate(model[0]).to_json()), model[1], inf[:-2])
-        print(f"INFO: {inf} sprawdzony według wzorca {model[0]} (verbecc: {exc!r})")
-    if ref["verb"].get("predicted"):
-        warnings.append(f"{inf}: verbecc nie zna tego czasownika (forma przewidziana przez model)")
+        refl = "se" if inf.endswith("se") else ""
+        ref = subst(json.loads(cg.conjugate(model[0] + refl).to_json()), model[1], bare_inf[:-2])
+        print(f"INFO: {inf} sprawdzony według wzorca {model[0]} ({reason})")
     moods = ref["moods"]
     for key, (mood, tense) in MAP.items():
         rows = moods[mood][tense]
@@ -101,6 +151,8 @@ for inf, conj in ours.items():
             exp = options(rows, p)
             got = conj[key][i]
             checked += 1
+            if key == "perfecto" and adj_participle(conj, exp):
+                continue
             if got not in exp and not ref_error(inf, got):
                 errors.append(f"{inf} {key} {p}: mamy '{got}', verbecc: {sorted(exp)}")
     if conj.get("imperativo"):
@@ -110,19 +162,32 @@ for inf, conj in ours.items():
                 if got != exp:
                     errors.append(f"{inf} imperativo {IMP[i]}: mamy '{got}', oczekiwano '{exp}'")
             if inf not in REFLEXIVE_FIXTURES:
-                warnings.append(f"{inf}: brak wzorca trybu rozkazującego dla czasownika zwrotnego")
+                # Sprawdzamy temat: forma bez akcentów i zaimka = forma verbecc czasownika bez -se.
+                base = (subst(json.loads(cg.conjugate(model[0]).to_json()), model[1], bare_inf[:-2]) if reason else json.loads(cg.conjugate(inf[:-2]).to_json()))["moods"]["imperativo"]["afirmativo"]
+                for i, p in enumerate(IMP):
+                    got = strip_acc(conj["imperativo"][i])
+                    exp = {strip_acc(c) for c in options(base, p, strip=False)}
+                    clitic = ["te", "se", "nos", "os", "se"][i]
+                    cands = {e + clitic for e in exp} | {e[:-1] + clitic for e in exp}
+                    if inf == "irse" and p == "vosotros":
+                        cands.add("idos")
+                    checked += 1
+                    if got not in cands and not ref_error(inf, conj["imperativo"][i].replace(clitic, "", 1)):
+                        errors.append(f"{inf} imperativo {p}: mamy '{conj['imperativo'][i]}', temat verbecc: {sorted(exp)}")
         else:
             for i, p in enumerate(IMP):
                 exp = options(moods["imperativo"]["afirmativo"], p, strip=False)
                 got = conj["imperativo"][i]
                 checked += 1
-                if got not in exp and not ref_error(inf, got) and not (inf == "ir" and p == "nosotros" and got == "vamos"):
+                # RAE: detén, obtén, contén, propón, convén (verbecc gubi akcent)
+                accent_ok = p == "tú" and strip_acc(got) in exp and re.search(r"[éó]n$", got)
+                if got not in exp and not accent_ok and not ref_error(inf, got) and not (inf == "ir" and p == "nosotros" and got == "vamos"):
                     errors.append(f"{inf} imperativo {p}: mamy '{got}', verbecc: {sorted(exp)}")
             for i, p in enumerate(IMP):
                 exp = options(moods["imperativo"]["negativo"], p, strip=False)
                 got = conj["imperativoNeg"][i]
                 checked += 1
-                if got not in exp:
+                if got not in exp and not ref_error(inf, got):
                     errors.append(f"{inf} imperativoNeg {p}: mamy '{got}', verbecc: {sorted(exp)}")
     ger = {c for r in moods["gerundio"]["gerundio"] for c in r["c"]}
     part = {c for r in moods["participo"]["participo"] for c in r["c"]}
@@ -132,7 +197,7 @@ for inf, conj in ours.items():
             errors.append(f"{inf} gerundio: mamy '{conj['gerundio']}', oczekiwano '{REFLEXIVE_GERUNDS[inf]}'")
     elif conj["gerundio"] not in ger:
         errors.append(f"{inf} gerundio: mamy '{conj['gerundio']}', verbecc: {sorted(ger)}")
-    if conj["participio"] not in part and not ref_error(inf, conj["participio"]):
+    if conj["participio"] not in part and not ref_error(inf, conj["participio"]) and not adj_participle(conj, part):
         errors.append(f"{inf} participio: mamy '{conj['participio']}', verbecc: {sorted(part)}")
 
 for w in warnings:

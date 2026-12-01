@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useI18n, LangSwitch } from './i18n.jsx'
 import { ThemeToggle } from './theme.jsx'
 import { useAuth } from './lib/auth.jsx'
@@ -8,6 +8,8 @@ import VerbList from './components/VerbList.jsx'
 import VerbDetail from './components/VerbDetail.jsx'
 import Flashcards from './components/Flashcards.jsx'
 import Drill from './components/Drill.jsx'
+import Irregular from './components/Irregular.jsx'
+import Lessons from './components/Lessons.jsx'
 
 const DEV_USER = { id: 'dev', email: 'dev@localhost' }
 
@@ -18,47 +20,91 @@ export default function App() {
   const devBypass = import.meta.env.DEV && (!auth.configured || import.meta.env.VITE_DEV_NOAUTH === '1')
   const user = auth.user ?? (devBypass ? DEV_USER : null)
   const progressApi = useProgress(user)
-  const [tab, setTab] = useState('verbs')
+  const [tab, setTab] = useState('lessons')
+  const [lessonId, setLessonId] = useState(null)
+  const [cardsPreset, setCardsPreset] = useState(null)
   const [verb, setVerb] = useState(null)
+  const [group, setGroup] = useState(null)
+  const [preset, setPreset] = useState(null)
+
+  const go = (id) => {
+    setTab(id)
+    setVerb(null)
+    if (id !== 'irregular') setGroup(null)
+    window.scrollTo(0, 0)
+  }
+  const scrollRef = useRef(0)
+  const openVerb = (v) => {
+    scrollRef.current = window.scrollY
+    setVerb(v)
+    window.scrollTo(0, 0)
+  }
+  const back = () => {
+    setVerb(null)
+    setTimeout(() => window.scrollTo(0, scrollRef.current), 0)
+  }
 
   if (auth.loading) return <div className="center muted">…</div>
   if (!user) return <Login />
 
   const tabs = [
-    ['verbs', t('tabVerbs')],
-    ['cards', t('tabCards')],
-    ['drill', t('tabDrill')],
-    ['words', t('tabWords')],
+    ['lessons', '🎯', t('tabLessons')],
+    ['verbs', '📚', t('tabVerbs')],
+    ['irregular', '🔀', t('tabIrregular')],
+    ['cards', '🃏', t('tabCards')],
+    ['drill', '✍️', t('tabDrill')],
   ]
 
   return (
     <div className="app">
       <header className="topbar">
-        <h1 className="brand" onClick={() => { setTab('verbs'); setVerb(null) }}><span className="logo">Ñ</span>{t('appName')}</h1>
+        <h1 className="brand" onClick={() => go('lessons')}><span className="logo">Ñ</span>{t('appName')}</h1>
         <div className="topbar-right">
           <ThemeToggle />
           <LangSwitch />
           {auth.user && (
-            <button className="link" onClick={auth.signOut} title={auth.user.email}>
-              {t('logout')}
+            <button className="icon-btn" onClick={auth.signOut} title={`${t('logout')} (${auth.user.email})`} aria-label={t('logout')}>
+              ⎋
             </button>
           )}
         </div>
       </header>
-      <nav className="tabs">
-        {tabs.map(([id, label]) => (
-          <button key={id} className={tab === id ? 'active' : ''} onClick={() => { setTab(id); setVerb(null) }}>
-            {label}
+      <main>
+        {verb && (
+          <VerbDetail verb={verb} progress={progressApi.progress} setStatus={progressApi.setStatus} onBack={back} onGroup={(id) => { setVerb(null); setGroup(id); setTab('irregular'); window.scrollTo(0, 0) }} />
+        )}
+        <div hidden={Boolean(verb)}>
+            {tab === 'lessons' && (
+              <Lessons
+                {...progressApi}
+                lessonId={lessonId}
+                setLessonId={(id) => { setLessonId(id); window.scrollTo(0, 0) }}
+                onOpenVerb={openVerb}
+                onCards={(verbs) => { setCardsPreset({ verbs, key: Date.now() }); go('cards') }}
+                onDrill={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
+              />
+            )}
+            {tab === 'verbs' && <VerbList onOpen={openVerb} progress={progressApi.progress} setStatus={progressApi.setStatus} />}
+            {tab === 'irregular' && (
+              <Irregular
+                group={group}
+                setGroup={(id) => { setGroup(id); window.scrollTo(0, 0) }}
+                onOpenVerb={openVerb}
+                onPractice={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
+              />
+            )}
+            {tab === 'cards' && <Flashcards key={cardsPreset?.key || 'cards'} {...progressApi} preset={cardsPreset} clearPreset={() => setCardsPreset(null)} />}
+            {tab === 'drill' && <Drill key={preset?.key || 'drill'} {...progressApi} preset={preset} clearPreset={() => setPreset(null)} />}
+        </div>
+      </main>
+      <nav className="bottom-nav">
+        {tabs.map(([id, icon, label]) => (
+          <button key={id} className={tab === id ? 'active' : ''} onClick={() => go(id)}>
+            <span className="icon">{icon}</span>
+            <span>{label}</span>
           </button>
         ))}
       </nav>
-      <main>
-        {tab === 'verbs' && !verb && <VerbList onOpen={setVerb} progress={progressApi.progress} />}
-        {tab === 'verbs' && verb && <VerbDetail verb={verb} onBack={() => setVerb(null)} />}
-        {tab === 'cards' && <Flashcards {...progressApi} />}
-        {tab === 'drill' && <Drill {...progressApi} />}
-        {tab === 'words' && <p className="card muted">{t('soon')}</p>}
-      </main>
       <footer className="muted small">{progressApi.synced ? t('syncOk') : t('syncOff')}</footer>
     </div>
   )

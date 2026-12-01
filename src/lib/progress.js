@@ -58,7 +58,12 @@ export function useProgress(user) {
     (id, knew) =>
       update((p) => {
         const box = knew ? Math.min((p.cards[id]?.box ?? 0) + 1, INTERVALS.length - 1) : 0
-        return { ...p, cards: { ...p.cards, [id]: { box, due: Date.now() + INTERVALS[box] * DAY } } }
+        const status = box >= 3 ? 'known' : 'learning'
+        return {
+          ...p,
+          cards: { ...p.cards, [id]: { box, due: Date.now() + INTERVALS[box] * DAY } },
+          status: { ...(p.status || {}), [id]: status },
+        }
       }),
     [update],
   )
@@ -68,8 +73,35 @@ export function useProgress(user) {
     [update],
   )
 
-  return { progress, synced, rateCard, recordDrill }
+  // Ręczne oznaczenie: 'new' | 'learning' | 'known'
+  const setStatus = useCallback(
+    (id, status) =>
+      update((p) => {
+        const st = { ...(p.status || {}) }
+        const cards = { ...p.cards }
+        if (status === 'new') {
+          delete st[id]
+          delete cards[id]
+        } else {
+          st[id] = status
+          if (status === 'known') cards[id] = { box: Math.max(cards[id]?.box ?? 0, 3), due: Date.now() + INTERVALS[3] * DAY }
+        }
+        return { ...p, status: st, cards }
+      }),
+    [update],
+  )
+
+  const setCurrentLesson = useCallback((id) => update((p) => ({ ...p, currentLesson: id })), [update])
+
+  return { progress, synced, rateCard, recordDrill, setStatus, setCurrentLesson }
 }
 
 export const isDue = (card) => !card || card.due <= Date.now()
 export const isKnown = (card) => (card?.box ?? 0) >= 3
+export const STATUSES = ['new', 'learning', 'known']
+export function getStatus(progress, id) {
+  const s = progress.status?.[id]
+  if (s) return s
+  const c = progress.cards?.[id]
+  return !c ? 'new' : c.box >= 3 ? 'known' : 'learning'
+}

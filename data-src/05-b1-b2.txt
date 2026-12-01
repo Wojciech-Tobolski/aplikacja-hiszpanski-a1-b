@@ -1,0 +1,276 @@
+# Partia 5: B1–B2
+acudir|przybywać, zgłaszać się|B1|movimiento||Acudieron muchos vecinos a la reunión.|Na zebranie przyszło wielu sąsiadów.
+adaptar|dostosowywać|B2|basicos||Adaptaron la novela al cine.|Zekranizowali powieść.
+adorar|uwielbiać|B1|mente||Adoro el chocolate negro.|Uwielbiam gorzką czekoladę.
+afrontar|stawiać czoła|B2|basicos||Hay que afrontar los problemas.|Trzeba stawiać czoła problemom.
+aguantar|wytrzymywać|B1|mente||No aguanto más este calor.|Nie wytrzymam już tego upału.
+aislar|izolować|B2|basicos|stress|Aíslan las casas contra el frío.|Ocieplają domy przed zimnem.
+alabar|chwalić|B2|comunicacion||Todos alaban su trabajo.|Wszyscy chwalą jego pracę.
+alegrar|cieszyć, rozweselać|B1|mente||Tu visita me alegra el día.|Twoja wizyta umila mi dzień.
+almacenar|magazynować|B2|trabajo||Almacenan el vino en la bodega.|Przechowują wino w piwnicy.
+alzar|podnosić|B2|basicos||Alza la voz, no te oigo.|Mów głośniej, nie słyszę cię.
+ampliar|poszerzać|B2|basicos|stress|Quiero ampliar mi vocabulario.|Chcę poszerzyć swoje słownictwo.
+apartar|odsuwać|B2|basicos||Aparta la silla de la puerta.|Odsuń krzesło od drzwi.
+apurarse|spieszyć się, martwić się|B2|movimiento||Apúrate, que es tarde.|Pospiesz się, jest późno.
+arrojar|rzucać, wyrzucać|B2|basicos||No arrojes basura al suelo.|Nie wyrzucaj śmieci na ziemię.
+asombrar|zdumiewać|B2|mente||Me asombra tu memoria.|Zdumiewa mnie twoja pamięć.
+atrapar|łapać|B1|basicos||El gato atrapó un ratón.|Kot złapał mysz.
+ayunar|pościć|B2|salud||Ayuna antes del análisis.|Przed badaniem nie je.
+bloquear|blokować|B1|trabajo||Se me ha bloqueado la tarjeta.|Zablokowała mi się karta.
+brotar|kiełkować, tryskać|B2|naturaleza||Ya brotan las flores.|Już wyrastają kwiaty.
+calmar|uspokajać|B1|mente||Esta infusión calma los nervios.|Ten napar uspokaja nerwy.
+chupar|ssać|B2|comida||El niño chupa un caramelo.|Dziecko ssie cukierka.
+clavar|wbijać|B2|casa||Clava el cuadro en la pared.|Przybij obraz do ściany.
+colar|przecedzać, wkręcać się|B2|comida|o>ue|Cuela el caldo antes de servir.|Przecedź bulion przed podaniem.
+colorear|kolorować|A2|ocio||Los niños colorean dibujos.|Dzieci kolorują obrazki.
+comprometer|zobowiązywać, narażać|B2|social||No quiero comprometerte.|Nie chcę cię narażać.
+conformarse|zadowalać się|B2|mente||Me conformo con poco.|Zadowalam się niewielkim.
+consentir|pozwalać, rozpieszczać|B2|social|e>ie|Sus abuelos lo consienten mucho.|Dziadkowie bardzo go rozpieszczają.
+corresponder|odpowiadać, należeć się|B2|basicos||Esta llave corresponde a la puerta.|Ten klucz pasuje do tych drzwi.
+cuestionar|kwestionować|B2|comunicacion||Cuestionó la decisión del jefe.|Zakwestionował decyzję szefa.
+depositar|składać, deponować|B2|dinero||Deposita el dinero en el banco.|Złóż pieniądze w banku.
+derrotar|pokonywać|B2|ocio||Derrotaron al campeón.|Pokonali mistrza.
+desafiar|rzucać wyzwanie|B2|social|stress|Desafió a su rival.|Rzucił wyzwanie rywalowi.
+desanimar|zniechęcać|B2|mente||No te desanimes.|Nie zniechęcaj się.
+descomponer|rozkładać, psuć|B2|basicos|like:poner|Se descompuso la lavadora.|Zepsuła się pralka.
+descontar|odliczać, dawać zniżkę|B2|dinero|o>ue|Nos descontaron un diez por ciento.|Dali nam dziesięć procent zniżki.
+desenchufar|odłączać od prądu|B1|casa||Desenchufa la plancha.|Wyłącz żelazko z kontaktu.
+desplazar|przesuwać|B2|movimiento||Desplazaron la reunión al jueves.|Przenieśli spotkanie na czwartek.
+destrozar|niszczyć, rozbijać|B2|basicos||El perro destrozó el sofá.|Pies zniszczył kanapę.
+detestar|nie znosić|B2|mente||Detesto la impuntualidad.|Nie znoszę niepunktualności.
+devorar|pożerać|B2|comida||Devoró el libro en una noche.|Pochłonął książkę w jedną noc.
+discriminar|dyskryminować|B2|social||No se debe discriminar a nadie.|Nie wolno nikogo dyskryminować.
+disgustar|nie podobać się, martwić|B2|mente||Me disgusta su actitud.|Nie podoba mi się jego postawa.
+disimular|ukrywać, udawać|B2|mente||Disimula, que nos miran.|Udawaj, patrzą na nas.
+emocionar|wzruszać|B2|mente||Su carta me emocionó.|Jego list mnie wzruszył.
+enamorar|rozkochiwać|B2|social||Su sonrisa enamora a todos.|Jego uśmiech wszystkich oczarowuje.
+enfadar|złościć|B1|mente||Me enfada que mientas.|Złości mnie, że kłamiesz.
+enfrentar|konfrontować|B2|social||Enfrentó la situación con calma.|Spokojnie zmierzył się z sytuacją.
+enjuagar|płukać|B2|casa||Enjuaga los platos.|Opłucz talerze.
+enloquecer|szaleć, doprowadzać do szału|B2|mente||Este ruido me enloquece.|Ten hałas doprowadza mnie do szału.
+envejecer|starzeć się|B2|salud||Ha envejecido mucho.|Bardzo się postarzał.
+envidiar|zazdrościć|B2|mente||Te envidio tu tranquilidad.|Zazdroszczę ci spokoju.
+equilibrar|równoważyć|B2|basicos||Equilibra el trabajo y la familia.|Równoważy pracę i rodzinę.
+escupir|pluć|B2|salud||No escupas en la calle.|Nie pluj na ulicy.
+espantar|straszyć, odstraszać|B2|naturaleza||Espanta las moscas.|Odgania muchy.
+especializarse|specjalizować się|B2|trabajo||Se especializó en cardiología.|Wyspecjalizował się w kardiologii.
+esquivar|unikać, robić unik|B2|movimiento||Esquivó la pelota.|Uniknął piłki.
+estrenar|mieć premierę, używać po raz pierwszy|B1|ocio||Hoy estreno zapatos.|Dziś pierwszy raz zakładam nowe buty.
+estresarse|stresować się|B1|mente||Me estreso con los exámenes.|Stresuję się egzaminami.
+exhibir|wystawiać|B2|ocio||El museo exhibe obras de Goya.|Muzeum wystawia dzieła Goi.
+expulsar|wyrzucać, wydalać|B2|social||Lo expulsaron del colegio.|Wyrzucono go ze szkoły.
+fallecer|umierać (oficjalnie)|B2|salud||Su abuelo falleció en mayo.|Jego dziadek zmarł w maju.
+fichar|podpisać kontrakt, odbijać kartę|B2|trabajo||Ficho a las ocho en el trabajo.|W pracy odbijam kartę o ósmej.
+figurar|figurować|B2|basicos||Tu nombre figura en la lista.|Twoje nazwisko jest na liście.
+fijar|mocować, ustalać|B2|basicos||Fijamos la fecha de la boda.|Ustaliliśmy datę ślubu.
+filmar|filmować|B1|ocio||Filmamos todo el viaje.|Sfilmowaliśmy całą podróż.
+finalizar|kończyć|B2|trabajo||El plazo finaliza el lunes.|Termin upływa w poniedziałek.
+fortalecer|wzmacniać|B2|salud||El deporte fortalece los músculos.|Sport wzmacnia mięśnie.
+forzar|zmuszać, wyważać|B2|basicos|o>ue|Forzaron la puerta.|Wyważyli drzwi.
+generar|generować|B2|trabajo||El turismo genera empleo.|Turystyka tworzy miejsca pracy.
+granizar|padać (grad)|B2|naturaleza|noImp|Ayer granizó en la sierra.|Wczoraj w górach padał grad.
+hornear|piec|B1|comida||Horneamos pan los domingos.|W niedziele pieczemy chleb.
+hospedarse|zatrzymywać się (w hotelu)|B2|movimiento||Nos hospedamos en casa de amigos.|Zatrzymaliśmy się u przyjaciół.
+humillar|upokarzać|B2|social||No humilles a nadie.|Nie upokarzaj nikogo.
+imitar|naśladować|B1|ocio||Imita muy bien a su profesor.|Bardzo dobrze naśladuje swojego nauczyciela.
+impulsar|napędzać, wspierać|B2|trabajo||Impulsan proyectos culturales.|Wspierają projekty kulturalne.
+inquietar|niepokoić|B2|mente||Me inquieta su silencio.|Niepokoi mnie jego milczenie.
+insinuar|sugerować, dawać do zrozumienia|B2|comunicacion|stress|¿Qué insinúas?|Co sugerujesz?
+intensificar|nasilać|B2|basicos||Intensificaron los controles.|Wzmocnili kontrole.
+interrogar|przesłuchiwać|B2|social||La policía interrogó al testigo.|Policja przesłuchała świadka.
+inundar|zalewać|B2|naturaleza||El río inundó el pueblo.|Rzeka zalała wioskę.
+lloviznar|mżyć|B2|naturaleza|noImp|Llovizna desde por la mañana.|Od rana mży.
+localizar|lokalizować|B2|movimiento||No consigo localizar el hotel.|Nie mogę znaleźć hotelu.
+maltratar|znęcać się|B2|social||Nunca maltrates a los animales.|Nigdy nie znęcaj się nad zwierzętami.
+marchar|maszerować, iść (dobrze/źle)|B2|movimiento||Todo marcha bien.|Wszystko idzie dobrze.
+mimar|rozpieszczać|B2|social||Mima mucho a su nieta.|Bardzo rozpieszcza wnuczkę.
+moler|mielić|B2|comida|o>ue|Muele el café cada mañana.|Każdego ranka miele kawę.
+mudar|zmieniać (np. skórę)|B2|naturaleza||La serpiente muda la piel.|Wąż zrzuca skórę.
+nublarse|chmurzyć się|B1|naturaleza|noImp|Se ha nublado de repente.|Nagle się zachmurzyło.
+obsequiar|obdarowywać|B2|social||Nos obsequiaron con un vino.|Poczęstowali nas winem.
+ocasionar|powodować|B2|basicos||La tormenta ocasionó daños.|Burza spowodowała szkody.
+oprimir|uciskać, naciskać|B2|basicos||Oprime el botón rojo.|Naciśnij czerwony przycisk.
+optar|wybierać, ubiegać się|B2|trabajo||Optó por estudiar medicina.|Zdecydował się studiować medycynę.
+parpadear|mrugać|B2|salud||No parpadees al hacer la foto.|Nie mrugaj przy robieniu zdjęcia.
+patear|kopać|B2|ocio||Pateó el balón con fuerza.|Mocno kopnął piłkę.
+pedalear|pedałować|B2|ocio||Pedaleamos veinte kilómetros.|Przejechaliśmy na rowerze dwadzieścia kilometrów.
+peinar|czesać|A2|diario||Peina a su hija cada mañana.|Czesze córkę każdego ranka.
+penetrar|przenikać|B2|basicos||El agua penetró en la casa.|Woda dostała się do domu.
+percibir|dostrzegać, otrzymywać|B2|mente||Percibí cierta tristeza en él.|Dostrzegłem w nim pewien smutek.
+perjudicar|szkodzić|B2|salud||Fumar perjudica la salud.|Palenie szkodzi zdrowiu.
+persistir|utrzymywać się|B2|basicos||Si persiste el dolor, vuelva.|Jeśli ból się utrzymuje, proszę wrócić.
+persuadir|przekonywać|B2|comunicacion||La persuadió de quedarse.|Przekonał ją, żeby została.
+plegar|składać|B2|casa|e>ie|Pliega la mesa después de comer.|Złóż stół po jedzeniu.
+posar|pozować, kłaść|B2|ocio||Posó para la foto.|Pozował do zdjęcia.
+potenciar|wzmacniać|B2|trabajo||Potencian el talento de los jóvenes.|Rozwijają talenty młodych.
+preceder|poprzedzać|B2|basicos||El artículo precede al nombre.|Rodzajnik poprzedza rzeczownik.
+predicar|głosić|B2|comunicacion||Predica con el ejemplo.|Daje dobry przykład.
+presionar|naciskać, wywierać presję|B2|social||No me presiones.|Nie naciskaj na mnie.
+prever|przewidywać|B2|mente|pres:preveo/prevés/prevé/prevemos/prevéis/prevén,imperf:preveía/preveías/preveía/preveíamos/preveíais/preveían,part:previsto|Prevén lluvias para el fin de semana.|Na weekend przewidują deszcze.
+privar|pozbawiać|B2|basicos||Lo privaron de libertad.|Pozbawiono go wolności.
+proclamar|ogłaszać|B2|comunicacion||Proclamaron al ganador.|Ogłoszono zwycięzcę.
+prolongar|przedłużać|B2|basicos||Prolongaron el contrato un año.|Przedłużyli umowę o rok.
+propagar|rozprzestrzeniać|B2|basicos||El fuego se propagó rápido.|Ogień szybko się rozprzestrzenił.
+proporcionar|zapewniać, dostarczać|B2|trabajo||La empresa proporciona uniformes.|Firma zapewnia mundurki.
+prosperar|prosperować|B2|dinero||El negocio prospera.|Biznes dobrze się rozwija.
+provenir|pochodzić|B2|basicos|like:venir|Esta palabra proviene del árabe.|To słowo pochodzi z arabskiego.
+pulsar|naciskać|B1|trabajo||Pulsa el botón verde.|Naciśnij zielony przycisk.
+rebotar|odbijać się|B2|ocio||La pelota rebotó en la pared.|Piłka odbiła się od ściany.
+recaer|mieć nawrót, spadać na|B2|salud|like:caer|Recayó en la enfermedad.|Choroba wróciła.
+recalcar|podkreślać|B2|comunicacion||Recalcó la importancia del tema.|Podkreślił wagę tematu.
+recargar|doładowywać|B1|dinero||Tengo que recargar el móvil.|Muszę doładować telefon.
+recitar|recytować|B1|ocio||Recitó un poema de Lorca.|Wyrecytował wiersz Lorki.
+reconciliarse|godzić się|B2|social||Se reconciliaron después de años.|Pogodzili się po latach.
+recrear|odtwarzać|B2|ocio||Recrearon una calle del siglo XIX.|Odtworzyli ulicę z XIX wieku.
+rectificar|poprawiać, prostować|B2|comunicacion||Rectificó sus palabras.|Sprostował swoje słowa.
+recurrir|odwoływać się, uciekać się|B2|social||Recurrió a sus padres.|Zwrócił się o pomoc do rodziców.
+reembolsar|zwracać (pieniądze)|B2|dinero||Nos reembolsaron el billete.|Zwrócono nam pieniądze za bilet.
+reemplazar|zastępować|B2|trabajo||Reemplaza la bombilla.|Wymień żarówkę.
+reforzar|wzmacniać|B2|basicos|o>ue|Reforzaron la seguridad.|Zwiększyli środki bezpieczeństwa.
+refrescar|odświeżać, ochładzać|B1|naturaleza||Por la noche refresca.|W nocy robi się chłodniej.
+refugiarse|chronić się|B2|naturaleza||Nos refugiamos de la lluvia.|Schroniliśmy się przed deszczem.
+regir|rządzić, obowiązywać|B2|dinero|e>i|Estas normas rigen desde enero.|Te przepisy obowiązują od stycznia.
+rehusar|odmawiać|B2|comunicacion|stress|Rehúsa hablar con la prensa.|Odmawia rozmowy z prasą.
+reinar|panować|B2|social||Reinó la calma toda la noche.|Przez całą noc panował spokój.
+reivindicar|domagać się|B2|social||Reivindican mejores salarios.|Domagają się wyższych pensji.
+relatar|relacjonować|B2|comunicacion||Relató lo que vio.|Opowiedział, co widział.
+remar|wiosłować|B2|ocio||Remamos hasta la isla.|Popłynęliśmy wiosłując na wyspę.
+remediar|zaradzić|B2|basicos||No se puede remediar.|Nic się nie da poradzić.
+remover|mieszać, poruszać|B2|comida|o>ue|Remueve la salsa a fuego lento.|Mieszaj sos na małym ogniu.
+rendir|wydajnie pracować, oddawać (hołd)|B2|trabajo|e>i|Rindo más por la mañana.|Rano jestem bardziej wydajny.
+renunciar|rezygnować|B2|trabajo||Renunció a su puesto.|Zrezygnował ze stanowiska.
+reproducir|odtwarzać, rozmnażać|B2|ocio|pretStem:reproduj|Reproduce el vídeo otra vez.|Odtwórz film jeszcze raz.
+requerir|wymagać|B2|trabajo|e>ie|El puesto requiere experiencia.|Stanowisko wymaga doświadczenia.
+resbalar|ślizgać się|B1|movimiento||Resbalé en el hielo.|Poślizgnąłem się na lodzie.
+respaldar|wspierać|B2|social||Todo el equipo lo respalda.|Cały zespół go wspiera.
+resumir|streszczać|B1|comunicacion||Resume el texto en cinco líneas.|Streść tekst w pięciu linijkach.
+retener|zatrzymywać, zapamiętywać|B2|mente|like:tener|No retengo los nombres.|Nie zapamiętuję imion.
+retratar|portretować|B2|ocio||Retrató a toda la familia.|Sportretował całą rodzinę.
+revelar|ujawniać, wywoływać (zdjęcia)|B2|comunicacion||Reveló un secreto.|Wyjawił sekret.
+revolver|mieszać, przetrząsać|B2|casa|o>ue,part:revuelto|No revuelvas mis papeles.|Nie przetrząsaj moich papierów.
+rociar|spryskiwać|B2|comida|stress|Rocía la ensalada con aceite.|Skrop sałatkę oliwą.
+rozar|ocierać się|B2|basicos||El coche rozó la pared.|Samochód otarł się o ścianę.
+sanar|zdrowieć, leczyć|B2|salud||La herida sanó pronto.|Rana szybko się zagoiła.
+socorrer|ratować, pomagać|B2|salud||Socorrieron a los heridos.|Udzielili pomocy rannym.
+soltar|puszczać|B1|basicos|o>ue|¡Suelta mi brazo!|Puść moje ramię!
+sortear|losować, omijać|B2|ocio||Sortearon un viaje entre los clientes.|Rozlosowali wycieczkę wśród klientów.
+sumergir|zanurzać|B2|naturaleza||Sumerge la fruta en agua fría.|Zanurz owoce w zimnej wodzie.
+suministrar|dostarczać|B2|trabajo||Suministran gas a toda la ciudad.|Dostarczają gaz do całego miasta.
+suprimir|usuwać, znosić|B2|basicos||Suprimieron dos líneas de autobús.|Zlikwidowali dwie linie autobusowe.
+sustentar|utrzymywać, podtrzymywać|B2|dinero||Sustenta a toda su familia.|Utrzymuje całą rodzinę.
+tatuar|tatuować|B2|ocio|stress|Se tatuó una rosa en el brazo.|Wytatuowała sobie różę na ramieniu.
+telefonear|telefonować|B2|comunicacion||Telefoneó a la policía.|Zadzwonił na policję.
+tentar|kusić|B2|mente|e>ie|Me tienta la idea.|Kusi mnie ten pomysł.
+topar|natknąć się|B2|movimiento||Topé con un viejo amigo.|Natknąłem się na starego znajomego.
+torturar|torturować|B2|social||Ese ruido me tortura.|Ten hałas mnie dręczy.
+trazar|kreślić, wytyczać|B2|trabajo||Traza una línea recta.|Narysuj prostą linię.
+trepar|wspinać się|B2|ocio||Los niños trepan al árbol.|Dzieci wspinają się na drzewo.
+trotar|kłusować, truchtać|B2|ocio||Troto por el parque cada mañana.|Każdego ranka truchtam po parku.
+vengar|mścić|B2|social||Juró vengar a su hermano.|Przysiągł pomścić brata.
+ventilar|wietrzyć|B1|casa||Ventila la habitación cada día.|Codziennie wietrz pokój.
+verificar|weryfikować|B2|trabajo||Verifica tus datos.|Sprawdź swoje dane.
+verter|wylewać, przelewać|B2|casa|e>ie|Vierte el agua en la jarra.|Przelej wodę do dzbanka.
+vibrar|wibrować|B2|basicos||El móvil vibra en la mesa.|Telefon wibruje na stole.
+zambullirse|nurkować, zanurzać się|B2|ocio|ger:zambulléndose|Se zambulló en el mar.|Zanurkował w morzu.
+zarpar|wypływać (statek)|B2|movimiento||El barco zarpa a las seis.|Statek wypływa o szóstej.
+acumular|gromadzić|B2|basicos||Acumula muchos puntos en la tarjeta.|Zbiera dużo punktów na karcie.
+adjuntar|załączać|B1|trabajo||Te adjunto el documento.|Przesyłam w załączniku dokument.
+administrar|zarządzać|B2|trabajo||Administra la empresa familiar.|Zarządza rodzinną firmą.
+aflojar|poluzować|B2|basicos||Afloja el cinturón.|Poluzuj pasek.
+agobiar|przytłaczać|B2|mente||Me agobia tanto trabajo.|Przytłacza mnie tyle pracy.
+agrupar|grupować|B2|basicos||Agrupa las palabras por temas.|Pogrupuj słowa tematycznie.
+aguardar|oczekiwać|B2|basicos||Aguarde un momento, por favor.|Proszę chwilę poczekać.
+alertar|ostrzegać|B2|comunicacion||Nos alertaron del peligro.|Ostrzegli nas przed niebezpieczeństwem.
+amontonar|piętrzyć|B2|casa||Amontona la ropa en la silla.|Rzuca ubrania na stos na krześle.
+aparentar|udawać, wyglądać na|B2|mente||Aparenta menos edad.|Wygląda na młodszego.
+aplastar|zgniatać|B2|basicos||Aplasta los ajos.|Zgnieć czosnek.
+aplazar|odkładać|B2|trabajo||Aplazaron el examen.|Przełożyli egzamin.
+apoderarse|zawładnąć|B2|basicos||El miedo se apoderó de él.|Ogarnął go strach.
+arruinar|rujnować|B2|dinero||La crisis arruinó su negocio.|Kryzys zrujnował jego interes.
+asesinar|mordować|B2|social||Asesinaron al rey.|Zamordowano króla.
+asesorar|doradzać|B2|trabajo||Un abogado nos asesora.|Doradza nam prawnik.
+asignar|przydzielać|B2|trabajo||Me asignaron un proyecto nuevo.|Przydzielono mi nowy projekt.
+atardecer|zmierzchać|B2|naturaleza|noImp|En verano atardece tarde.|Latem zmierzcha późno.
+atrasar|opóźniać, cofać (zegarek)|B2|basicos||Mi reloj atrasa cinco minutos.|Mój zegarek spóźnia się pięć minut.
+barajar|tasować, rozważać|B2|ocio||Baraja las cartas.|Potasuj karty.
+bastar|wystarczać|B1|basicos||Basta con una llamada.|Wystarczy jeden telefon.
+brincar|podskakiwać|B2|ocio||Los niños brincan de alegría.|Dzieci podskakują z radości.
+calzar|nosić (buty), mieć rozmiar|B2|diario||¿Qué número calzas?|Jaki nosisz rozmiar butów?
+captar|łapać, chwytać|B2|mente||No capté el chiste.|Nie złapałem żartu.
+carecer|nie mieć, być pozbawionym|B2|basicos||Carece de experiencia.|Brakuje mu doświadczenia.
+cavar|kopać|B2|naturaleza||Cavamos un hoyo para el árbol.|Wykopaliśmy dół pod drzewo.
+cegar|oślepiać|B2|salud|e>ie|El sol me ciega.|Słońce mnie oślepia.
+centrar|centrować, skupiać|B2|basicos||Centra el título en la página.|Wyśrodkuj tytuł na stronie.
+certificar|poświadczać, wysyłać list polecony|B2|dinero||Quiero certificar esta carta.|Chcę wysłać ten list jako polecony.
+cesar|ustawać|B2|basicos||No cesa de llover.|Nie przestaje padać.
+clarificar|wyjaśniać|B2|comunicacion||Quiero clarificar algunos puntos.|Chcę wyjaśnić kilka punktów.
+combatir|zwalczać|B2|social||Combaten la pobreza.|Zwalczają ubóstwo.
+comerciar|handlować|B2|dinero||Comercian con productos locales.|Handlują lokalnymi produktami.
+compadecer|współczuć|B2|mente||Te compadezco.|Współczuję ci.
+compaginar|godzić (np. pracę i naukę)|B2|trabajo||Compagina el trabajo con los estudios.|Łączy pracę ze studiami.
+comparecer|stawiać się|B2|dinero||Tiene que comparecer ante el juez.|Musi stawić się przed sędzią.
+complementar|uzupełniać|B2|basicos||Los dos colores se complementan.|Oba kolory się uzupełniają.
+comprimir|kompresować|B2|trabajo||Comprime los archivos antes de enviarlos.|Skompresuj pliki przed wysłaniem.
+concebir|pojmować, poczynać|B2|mente|e>i|No concibo la vida sin música.|Nie wyobrażam sobie życia bez muzyki.
+concienciar|uświadamiać|B2|social||Quieren concienciar a la gente.|Chcą uświadomić ludzi.
+condimentar|przyprawiać|B2|comida||Condimenta la carne con ajo.|Przypraw mięso czosnkiem.
+confeccionar|sporządzać, szyć|B2|trabajo||Confeccionan trajes a medida.|Szyją garnitury na miarę.
+conferir|nadawać|B2|trabajo|e>ie|Le confirieron un título honorífico.|Nadano mu tytuł honorowy.
+configurar|konfigurować|B2|trabajo||Configura el correo en el móvil.|Skonfiguruj pocztę w telefonie.
+confrontar|konfrontować|B2|comunicacion||Confrontaron las dos versiones.|Porównali obie wersje.
+congeniar|dogadywać się|B2|social||Congeniamos desde el primer día.|Dogadaliśmy się od pierwszego dnia.
+conllevar|pociągać za sobą|B2|basicos||El cambio conlleva riesgos.|Zmiana niesie ryzyko.
+consolidar|umacniać|B2|trabajo||Consolidaron su posición.|Umocnili swoją pozycję.
+constar|składać się, figurować|B2|basicos||El libro consta de diez capítulos.|Książka składa się z dziesięciu rozdziałów.
+constatar|stwierdzać|B2|comunicacion||Constatamos varios errores.|Stwierdziliśmy kilka błędów.
+contactar|kontaktować się|B1|comunicacion||Contacta con nosotros por correo.|Skontaktuj się z nami mailowo.
+contentar|zadowalać|B2|mente||Es difícil contentar a todos.|Trudno zadowolić wszystkich.
+contraer|kurczyć, zaciągać|B2|salud|like:traer|Contrajo una enfermedad tropical.|Złapał chorobę tropikalną.
+contrastar|kontrastować|B2|basicos||Su opinión contrasta con la mía.|Jego zdanie kontrastuje z moim.
+convenir|odpowiadać, opłacać się|B2|basicos|like:venir|Te conviene descansar.|Powinieneś odpocząć.
+convertirse|stawać się|B1|basicos|e>ie|Se convirtió en una estrella.|Stała się gwiazdą.
+culminar|kończyć się, osiągać szczyt|B2|basicos||La fiesta culminó con fuegos artificiales.|Przyjęcie zakończyło się fajerwerkami.
+cursar|studiować, kurs|B2|trabajo||Cursa segundo de Derecho.|Jest na drugim roku prawa.
+custodiar|strzec|B2|basicos||Custodian el museo día y noche.|Strzegą muzeum dniem i nocą.
+debilitar|osłabiać|B2|salud||La fiebre lo debilitó.|Gorączka go osłabiła.
+decaer|słabnąć|B2|basicos|like:caer|El interés decayó con los años.|Zainteresowanie z czasem osłabło.
+decretar|zarządzać (dekretem)|B2|dinero||Decretaron tres días de luto.|Ogłoszono trzy dni żałoby.
+defraudar|zawodzić, oszukiwać|B2|social||No quiero defraudarte.|Nie chcę cię zawieść.
+degustar|degustować|B2|comida||Degustamos vinos de la región.|Degustowaliśmy wina z regionu.
+delegar|delegować|B2|trabajo||Aprende a delegar tareas.|Naucz się delegować zadania.
+demandar|pozywać, żądać|B2|dinero||Lo demandaron por daños.|Pozwano go o odszkodowanie.
+demorar|opóźniać|B2|basicos||El tren se demoró una hora.|Pociąg opóźnił się o godzinę.
+denominar|nazywać|B2|comunicacion||Lo denominan «el rey del pop».|Nazywają go „królem popu”.
+deprimir|przygnębiać|B2|mente||El invierno me deprime.|Zima mnie przygnębia.
+derivar|wynikać, kierować|B2|basicos||Lo derivaron al especialista.|Skierowano go do specjalisty.
+derrochar|trwonić|B2|dinero||Derrocha el dinero en tonterías.|Trwoni pieniądze na głupoty.
+desabrochar|rozpinać|B2|diario||Desabróchate la chaqueta.|Rozepnij kurtkę.
+desahogarse|wyżalić się|B2|mente||Necesito desahogarme con alguien.|Muszę się komuś wyżalić.
+desaconsejar|odradzać|B2|comunicacion||Te desaconsejo ese hotel.|Odradzam ci ten hotel.
+desalojar|ewakuować, opróżniać|B2|casa||Desalojaron el edificio.|Ewakuowano budynek.
+desatar|rozwiązywać|B2|basicos||Desata el nudo.|Rozwiąż węzeł.
+descartar|odrzucać, wykluczać|B2|mente||No descarto ninguna opción.|Nie wykluczam żadnej opcji.
+descifrar|rozszyfrowywać|B2|mente||No puedo descifrar su letra.|Nie mogę odczytać jego pisma.
+desconcertar|wprawiać w zakłopotanie|B2|mente|e>ie|Su reacción me desconcertó.|Jego reakcja mnie zdezorientowała.
+desempeñar|pełnić (funkcję)|B2|trabajo||Desempeña un papel importante.|Odgrywa ważną rolę.
+desenvolver|rozwijać, rozpakowywać|B2|casa|like:volver|Desenvuelve el regalo.|Rozpakuj prezent.
+desesperar|rozpaczać, tracić cierpliwość|B2|mente||No desesperes, ya llegará.|Nie trać nadziei, przyjdzie.
+desgastar|zużywać|B2|basicos||El uso desgasta los zapatos.|Używanie niszczy buty.
+deshacerse|pozbywać się|B2|casa|like:hacer|Me deshice de los muebles viejos.|Pozbyłem się starych mebli.
+designar|wyznaczać|B2|trabajo||Lo designaron portavoz.|Wyznaczono go na rzecznika.
+desinfectar|dezynfekować|B2|salud||Desinfecta la herida.|Zdezynfekuj ranę.
+desmentir|dementować|B2|comunicacion|e>ie|El ministro desmintió la noticia.|Minister zdementował informację.
+desnudar|rozbierać|B2|diario||Desnuda al bebé para bañarlo.|Rozbiera dziecko do kąpieli.
+desobedecer|nie słuchać się|B2|social||Desobedeció a sus padres.|Nie posłuchał rodziców.
+despachar|załatwiać, obsługiwać|B2|trabajo||Despacha a los clientes con rapidez.|Szybko obsługuje klientów.
+desplegar|rozkładać|B2|basicos|e>ie|Desplegó el mapa en la mesa.|Rozłożył mapę na stole.
+despreciar|gardzić|B2|mente||No desprecies su ayuda.|Nie lekceważ jego pomocy.
+destinar|przeznaczać|B2|dinero||Destinan el dinero a la escuela.|Przeznaczają pieniądze na szkołę.
+desvelar|wyjawiać, nie dawać spać|B2|comunicacion||El café me desvela.|Kawa nie daje mi spać.
+desviar|zbaczać, odwracać|B2|movimiento|stress|Desviaron el tráfico por obras.|Z powodu robót skierowano ruch objazdem.
+detallar|wyszczególniać|B2|comunicacion||Detalla los gastos del viaje.|Wyszczególnij wydatki z podróży.
+deteriorar|pogarszać|B2|basicos||La humedad deteriora las paredes.|Wilgoć niszczy ściany.
+devaluar|dewaluować|B2|dinero|stress|Devaluaron la moneda.|Zdewaluowano walutę.
+diagnosticar|diagnozować|B2|salud||Le diagnosticaron diabetes.|Zdiagnozowano u niego cukrzycę.
+difundir|rozpowszechniać|B2|comunicacion||Difundieron la noticia en las redes.|Rozpowszechnili wiadomość w mediach społecznościowych.
+dimitir|ustępować ze stanowiska|B2|trabajo||El ministro dimitió ayer.|Minister podał się wczoraj do dymisji.
