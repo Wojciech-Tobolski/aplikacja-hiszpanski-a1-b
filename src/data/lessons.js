@@ -39,3 +39,13 @@ export const LESSONS = (() => {
 })()
 
 export const LESSON_BY_ID = Object.fromEntries(LESSONS.map((l) => [l.id, l]))
+
+// Lekcja gotowa albo własna, z czasami wybranymi przez użytkownika.
+export function getLesson(id, progress) {
+  const custom = (progress.customLessons || []).find((l) => l.id === id)
+  const base = custom ? { ...custom, custom: true } : LESSON_BY_ID[id]
+  if (!base) return null
+  const chosen = progress.lessonTenses?.[id]
+  const tenses = custom ? custom.tenses : chosen?.length ? chosen : [base.tense]
+  return { ...base, tenses: tenses.length ? tenses : ['presente'] }
+}
