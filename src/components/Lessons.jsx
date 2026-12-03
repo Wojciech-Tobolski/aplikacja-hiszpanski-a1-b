@@ -3,7 +3,7 @@ import { useI18n, TENSE_NAMES } from '../i18n.jsx'
 import { BY_INF, CATEGORIES, LEVELS } from '../data/index.js'
 import { LESSONS, LESSON_BY_ID } from '../data/lessons.js'
 import { TENSE_GUIDE } from '../data/irregular.js'
-import { getStatus } from '../lib/progress.js'
+import { tenseStatus } from '../lib/progress.js'
 import { STATUS_ICON } from './StatusPicker.jsx'
 
 const NEXT = { new: 'learning', learning: 'known', known: 'new' }
@@ -13,8 +13,8 @@ function lessonTitle(l, lang, t) {
 }
 
 function Bar({ progress, lesson }) {
-  const known = lesson.verbs.filter((v) => getStatus(progress, v) === 'known').length
-  const learning = lesson.verbs.filter((v) => getStatus(progress, v) === 'learning').length
+  const known = lesson.verbs.filter((v) => tenseStatus(progress, v, lesson.tense) === 'known').length
+  const learning = lesson.verbs.filter((v) => tenseStatus(progress, v, lesson.tense) === 'learning').length
   const pct = (n) => `${(100 * n) / lesson.verbs.length}%`
   return (
     <div className="stack-bar thin">
@@ -24,7 +24,7 @@ function Bar({ progress, lesson }) {
   )
 }
 
-export default function Lessons({ progress, setStatus, setCurrentLesson, onOpenVerb, onCards, onDrill, lessonId, setLessonId }) {
+export default function Lessons({ progress, setTense, setCurrentLesson, onOpenVerb, onCards, onDrill, lessonId, setLessonId }) {
   const { t, lang } = useI18n()
   const [lvl, setLvl] = useState(() => LESSON_BY_ID[progress.currentLesson]?.lvl || 'A1')
   const current = LESSON_BY_ID[progress.currentLesson]
@@ -55,13 +55,14 @@ export default function Lessons({ progress, setStatus, setCurrentLesson, onOpenV
           </div>
         </div>
         <h3 className="section-title">{t('lessonVerbs')}</h3>
+        <p className="muted small">{t('lessonTenseHint', TENSE_NAMES[lesson.tense].es)}</p>
         <ul className="verb-list">
           {lesson.verbs.map((inf) => {
             const v = BY_INF[inf]
-            const s = getStatus(progress, inf)
+            const s = tenseStatus(progress, inf, lesson.tense)
             return (
               <li key={inf} className="verb-row">
-                <button className={`st-dot st-${s}`} aria-label={t(`st_${s}`)} onClick={() => setStatus(inf, NEXT[s])}>{STATUS_ICON[s]}</button>
+                <button className={`st-dot st-${s}`} aria-label={t(`st_${s}`)} onClick={() => setTense(inf, lesson.tense, NEXT[s])}>{STATUS_ICON[s]}</button>
                 <button className="verb-open" onClick={() => onOpenVerb(v)}>
                   <span className="inf">{inf}</span>
                   <span className="pl">{v.conj[lesson.tense]?.[0] ?? v.pl}</span>

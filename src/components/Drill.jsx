@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useI18n, TENSE_NAMES } from '../i18n.jsx'
 import { VERBS, LEVELS } from '../data/index.js'
 import { TENSES, IMP_PERSONS } from '../lib/conjugate.js'
+import { STREAK_TO_KNOW, tenseStatus } from '../lib/progress.js'
 
 const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ')
 const pick = (a) => a[Math.floor(Math.random() * a.length)]
@@ -21,7 +22,7 @@ function makeTask(levels, tenses, only) {
   return null
 }
 
-export default function Drill({ progress, recordDrill, preset, clearPreset }) {
+export default function Drill({ progress, drillResult, preset, clearPreset }) {
   const { t, lang } = useI18n()
   const only = preset?.verbs || null
   const [levels, setLevels] = useState(preset ? LEVELS : ['A1', 'A2'])
@@ -29,6 +30,7 @@ export default function Drill({ progress, recordDrill, preset, clearPreset }) {
   const [task, setTask] = useState(() => makeTask(preset ? LEVELS : ['A1', 'A2'], preset?.tense ? [preset.tense] : ['presente'], only))
   const [value, setValue] = useState('')
   const [result, setResult] = useState(null)
+  const [wasKnown, setWasKnown] = useState(false)
   const input = useRef(null)
 
   const persons = t('persons')
@@ -54,7 +56,8 @@ export default function Drill({ progress, recordDrill, preset, clearPreset }) {
     const ans = task.answer.toLowerCase()
     const r = given === ans ? 'ok' : plain(given) === plain(ans) ? 'almost' : 'wrong'
     setResult(r)
-    recordDrill(r === 'ok')
+    setWasKnown(tenseStatus(progress, task.v.inf, task.tense) === 'known')
+    drillResult(task.v.inf, task.tense, r === 'ok')
   }
 
   const isImp = task?.tense.startsWith('imperativo')
@@ -108,6 +111,11 @@ export default function Drill({ progress, recordDrill, preset, clearPreset }) {
           {result === 'ok' && <p className="good-text">{t('correct')}</p>}
           {result === 'almost' && <p className="warn-text">{t('almost')} <b>{task.answer}</b></p>}
           {result === 'wrong' && <p className="bad-text">{t('wrong')} <b>{task.answer}</b></p>}
+          {result && task && (() => {
+            const n = progress.streak?.[`${task.v.inf}|${task.tense}`] || 0
+            const done = !wasKnown && tenseStatus(progress, task.v.inf, task.tense) === 'known'
+            return done ? <p className="good-text">✓ {t('tenseDone')}</p> : tenseStatus(progress, task.v.inf, task.tense) !== 'known' && <p className="muted small">{t('streakInfo', Math.min(n, STREAK_TO_KNOW), STREAK_TO_KNOW)}</p>
+          })()}
           <button className="primary">{result ? t('next') : t('check')}</button>
           <p className="muted small">{t('score')}: {progress.drill.ok}/{progress.drill.total}</p>
         </form>

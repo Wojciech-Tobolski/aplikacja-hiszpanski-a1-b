@@ -6,16 +6,17 @@ import { GROUPS } from '../data/irregular.js'
 import { TENSE_NAMES } from '../i18n.jsx'
 import ConjTable from './ConjTable.jsx'
 import StatusPicker from './StatusPicker.jsx'
-import { getStatus } from '../lib/progress.js'
+import { getStatus, tenseStatus, tenseCount, scopeTenses } from '../lib/progress.js'
+import { STATUS_ICON } from './StatusPicker.jsx'
 
-export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus }) {
+const NEXT = { new: 'learning', learning: 'known', known: 'new' }
+
+export default function VerbDetail({ verb, onBack, onGroup, progress, level, setLevel, setStatus, setTense }) {
   const { t, lang } = useI18n()
   const [grp, setGrp] = useState('all')
-  const [maxLvl, setMaxLvlState] = useState(() => localStorage.getItem('maxLevel') || 'B2')
-  const setMaxLvl = (l) => {
-    setMaxLvlState(l)
-    localStorage.setItem('maxLevel', l)
-  }
+  const maxLvl = level
+  const setMaxLvl = setLevel
+  const cnt = tenseCount(progress, verb, level)
   const c = verb.conj
   const groups = GROUPS.filter((g) => g.match(verb))
   const [pa, pm, pb] = diffParts(c.participio, verb.regular?.participio)
@@ -44,7 +45,23 @@ export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus 
         )}
       </div>
 
-      <StatusPicker status={getStatus(progress, verb.inf)} onChange={(s) => setStatus(verb.inf, s)} />
+      <div className="card whole-verb">
+        <p className="small row-between">
+          <b>{t('wholeVerb', level)}</b>
+          <span className="muted">{t('tensesKnown', cnt.known, cnt.total)}</span>
+        </p>
+        <div className="tense-dots">
+          {scopeTenses(verb, level).map((id) => {
+            const s = tenseStatus(progress, verb.inf, id)
+            return (
+              <button key={id} className={`tense-dot st-${s}`} onClick={() => setTense(verb.inf, id, NEXT[s])} title={TENSE_NAMES[id].es}>
+                {STATUS_ICON[s]} {TENSE_NAMES[id].es}
+              </button>
+            )
+          })}
+        </div>
+        <StatusPicker status={getStatus(progress, verb, level)} onChange={(s) => setStatus(verb, s)} />
+      </div>
 
       <div className="card">
         <h3>{t('examples')}</h3>
@@ -56,12 +73,13 @@ export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus 
       </div>
 
       <div className="card level-pick">
-        <span className="small"><b>{t('upToLevel')}</b></span>
+        <span className="small"><b>{t('myLevel')}</b></span>
         <div className="seg-mini">
           {LEVELS.map((l) => (
             <button key={l} className={maxLvl === l ? 'active' : ''} onClick={() => setMaxLvl(l)}>{l}</button>
           ))}
         </div>
+        <p className="muted small">{t('myLevelHint')}</p>
       </div>
       <div className="chips scroll-x sticky-chips">
         <button className={`chip ${grp === 'all' ? 'on' : ''}`} onClick={() => setGrp('all')}>{t('allTenses')}</button>
@@ -74,7 +92,10 @@ export default function VerbDetail({ verb, onBack, onGroup, progress, setStatus 
         <div key={g.id}>
           <h3 className="section-title">{t(`tg_${g.id}`)}</h3>
           <div className="tense-grid">
-            {g.tenses.map((id) => <ConjTable key={id} verb={verb} tense={id} level={levelOf[id]} />)}
+            {g.tenses.map((id) => (
+              <ConjTable key={id} verb={verb} tense={id} level={levelOf[id]}
+                status={tenseStatus(progress, verb.inf, id)} onStatus={(s) => setTense(verb.inf, id, s)} />
+            ))}
           </div>
         </div>
       ))}
