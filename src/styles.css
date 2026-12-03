@@ -222,3 +222,8 @@ footer { margin-bottom: 8px; }
 .status-picker.compact button { box-shadow: none; }
 .status-picker.compact button { padding: 6px 4px; font-size: 0.8rem; }
 .tense-filter { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
+.kind-seg button small { opacity: 0.7; font-weight: 600; margin-left: 2px; }
+.focus-card .chips { margin: 4px 0 6px; }
+.focus-card .chip .muted { font-size: 0.75em; margin-left: 2px; }
+.focus-card .chip.on .muted { color: inherit; opacity: 0.8; }
+.progress-card > button.primary { width: 100%; margin-top: 10px; }

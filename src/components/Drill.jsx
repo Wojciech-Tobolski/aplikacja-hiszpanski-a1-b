@@ -22,12 +22,13 @@ function makeTask(levels, tenses, only) {
   return null
 }
 
-export default function Drill({ progress, drillResult, preset, clearPreset }) {
+export default function Drill({ progress, drillResult, preset, clearPreset, focusTenses }) {
   const { t, lang } = useI18n()
   const only = preset?.verbs || null
   const [levels, setLevels] = useState(preset ? LEVELS : ['A1', 'A2'])
-  const [tenses, setTenses] = useState(preset?.tense ? [preset.tense] : ['presente'])
-  const [task, setTask] = useState(() => makeTask(preset ? LEVELS : ['A1', 'A2'], preset?.tense ? [preset.tense] : ['presente'], only))
+  const startTenses = preset?.tenses || (preset?.tense ? [preset.tense] : focusTenses?.length ? focusTenses : ['presente'])
+  const [tenses, setTenses] = useState(startTenses)
+  const [task, setTask] = useState(() => makeTask(preset ? LEVELS : ['A1', 'A2'], startTenses, only))
   const [value, setValue] = useState('')
   const [result, setResult] = useState(null)
   const [wasKnown, setWasKnown] = useState(false)
