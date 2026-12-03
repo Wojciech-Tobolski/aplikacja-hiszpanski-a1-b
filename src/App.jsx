@@ -71,7 +71,7 @@ export default function App() {
       </header>
       <main>
         {verb && (
-          <VerbDetail verb={verb} progress={progressApi.progress} setStatus={progressApi.setStatus} onBack={back} onGroup={(id) => { setVerb(null); setGroup(id); setTab('irregular'); window.scrollTo(0, 0) }} />
+          <VerbDetail verb={verb} {...progressApi} onBack={back} onGroup={(id) => { setVerb(null); setGroup(id); setTab('irregular'); window.scrollTo(0, 0) }} />
         )}
         <div hidden={Boolean(verb)}>
             {tab === 'lessons' && (
@@ -84,7 +84,7 @@ export default function App() {
                 onDrill={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
               />
             )}
-            {tab === 'verbs' && <VerbList onOpen={openVerb} progress={progressApi.progress} setStatus={progressApi.setStatus} />}
+            {tab === 'verbs' && <VerbList onOpen={openVerb} {...progressApi} />}
             {tab === 'irregular' && (
               <Irregular
                 group={group}
@@ -105,7 +105,7 @@ export default function App() {
           </button>
         ))}
       </nav>
-      <footer className="muted small">{progressApi.synced ? t('syncOk') : t('syncOff')}</footer>
+      <footer className="muted small">{progressApi.sync.state === 'ok' ? t('syncOk') : progressApi.sync.state === 'error' ? t('syncErr', progressApi.sync.message) : t('syncOff')}</footer>
     </div>
   )
 }

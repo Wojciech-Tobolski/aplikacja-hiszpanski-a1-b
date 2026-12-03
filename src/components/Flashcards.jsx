@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n.jsx'
 import { VERBS, CATEGORIES, LEVELS } from '../data/index.js'
-import { isDue, getStatus } from '../lib/progress.js'
+import { isDue, isKnown, getStatus } from '../lib/progress.js'
 
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5)
 
-export default function Flashcards({ progress, rateCard, preset, clearPreset }) {
+export default function Flashcards({ progress, level, rateCard, preset, clearPreset }) {
   const { t, lang } = useI18n()
   const [deck, setDeck] = useState(preset ? 'preset' : 'cat:basicos')
   const [dir, setDir] = useState('es')
@@ -16,7 +16,7 @@ export default function Flashcards({ progress, rateCard, preset, clearPreset }) 
   const deckVerbs = useMemo(() => {
     if (deck === 'preset' && preset) return VERBS.filter((v) => preset.verbs.includes(v.inf))
     const [kind, val] = deck.split(':')
-    if (kind === 'st') return VERBS.filter((v) => getStatus(progress, v.inf) === val)
+    if (kind === 'st') return VERBS.filter((v) => getStatus(progress, v, level) === val)
     return VERBS.filter((v) => (kind === 'cat' ? v.cat === val : v.lvl === val))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deck, round])
@@ -28,7 +28,7 @@ export default function Flashcards({ progress, rateCard, preset, clearPreset }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deckVerbs, round])
 
-  const known = deckVerbs.filter((v) => getStatus(progress, v.inf) === 'known').length
+  const known = deckVerbs.filter((v) => isKnown(progress.cards[v.inf])).length
   const card = queue[i]
 
   function answer(knew) {
@@ -63,7 +63,7 @@ export default function Flashcards({ progress, rateCard, preset, clearPreset }) 
         </label>
       </div>
       <div className="progressbar"><div style={{ width: `${(100 * known) / Math.max(deckVerbs.length, 1)}%` }} /></div>
-      <p className="muted small">{known}/{deckVerbs.length} {t('known')}</p>
+      <p className="muted small">{known}/{deckVerbs.length} {t('meaningKnown')}</p>
 
       {card ? (
         <div className={`flashcard card ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped(true)}>

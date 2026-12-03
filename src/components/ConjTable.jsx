@@ -1,8 +1,9 @@
 import { useI18n, TENSE_NAMES } from '../i18n.jsx'
 import { IMP_PERSONS, diffParts } from '../lib/conjugate.js'
+import StatusPicker from './StatusPicker.jsx'
 
 // Tabela jednej odmiany; części nieregularne są podświetlone.
-export default function ConjTable({ verb, tense, level, showTitle = true }) {
+export default function ConjTable({ verb, tense, level, showTitle = true, status, onStatus }) {
   const { t, lang } = useI18n()
   const forms = verb.conj[tense]
   if (!forms) return null
@@ -35,6 +36,7 @@ export default function ConjTable({ verb, tense, level, showTitle = true }) {
           })}
         </tbody>
       </table>
+      {onStatus && <StatusPicker status={status} onChange={onStatus} compact />}
     </div>
   )
 }
