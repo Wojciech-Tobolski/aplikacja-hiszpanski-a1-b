@@ -84,7 +84,7 @@ export default function App() {
                 onDrill={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
               />
             )}
-            {tab === 'verbs' && <VerbList onOpen={openVerb} {...progressApi} />}
+            {tab === 'verbs' && <VerbList onOpen={openVerb} {...progressApi} onDrill={(verbs, tenses) => { setPreset({ verbs, tenses, key: Date.now() }); go('drill') }} />}
             {tab === 'irregular' && (
               <Irregular
                 group={group}

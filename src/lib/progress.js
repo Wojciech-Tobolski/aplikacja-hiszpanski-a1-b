@@ -185,6 +185,7 @@ export function useProgress(user) {
   )
 
   const setCurrentLesson = useCallback((id) => update((p) => ({ ...p, currentLesson: id })), [update])
+  const setFocusTenses = useCallback((ts) => update((p) => ({ ...p, focusTenses: ts })), [update])
   const setLevel = useCallback(
     (l) => {
       localStorage.setItem('maxLevel', l)
@@ -193,7 +194,7 @@ export function useProgress(user) {
     [update],
   )
 
-  return { progress, level, sync, synced: sync.state === 'ok', rateCard, drillResult, setStatus, setTense, setTenses, setCurrentLesson, setLevel }
+  return { progress, level, sync, synced: sync.state === 'ok', rateCard, drillResult, setStatus, setTense, setTenses, setCurrentLesson, setLevel, setFocusTenses, focusTenses: progress.focusTenses || [] }
 }
 
 export const isDue = (card) => !card || card.due <= Date.now()
@@ -213,6 +214,14 @@ export function getStatus(progress, verb, level, tense) {
   if (tense) return tenseStatus(progress, verb.inf, tense)
   const ts = scopeTenses(verb, level)
   const st = ts.map((t) => tenseStatus(progress, verb.inf, t))
+  if (st.length && st.every((s) => s === 'known')) return 'known'
+  if (st.some((s) => s !== 'new')) return 'learning'
+  return 'new'
+}
+
+// Status dla wybranych czasów (zaliczony, gdy wszystkie wybrane są zaliczone).
+export function statusFor(progress, verb, tenses) {
+  const st = tenses.filter((t) => verb.conj[t]).map((t) => tenseStatus(progress, verb.inf, t))
   if (st.length && st.every((s) => s === 'known')) return 'known'
   if (st.some((s) => s !== 'new')) return 'learning'
   return 'new'
