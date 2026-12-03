@@ -8,7 +8,7 @@ import { STATUS_ICON } from './StatusPicker.jsx'
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const NEXT = { new: 'learning', learning: 'known', known: 'new' }
 
-export default function VerbList({ onOpen, onDrill, progress, level, setStatus, setTenses, focusTenses, setFocusTenses }) {
+export default function VerbList({ onOpen, onDrill, onSaveLesson, progress, level, setStatus, setTenses, focusTenses, setFocusTenses }) {
   const { t, lang } = useI18n()
   const [q, setQ] = useState('')
   const [lvl, setLvl] = useState('')
@@ -91,6 +91,9 @@ export default function VerbList({ onOpen, onDrill, progress, level, setStatus, 
         </div>
         {focus.length > 0 && list.length > 0 && (
           <button className="primary" onClick={() => onDrill(list.map((v) => v.inf), focus)}>✍️ {t('drillThese', list.length)}</button>
+        )}
+        {list.length > 0 && (lvl || cat || q || kind || focus.length > 0 || st) && (
+          <button className="secondary-btn" onClick={() => onSaveLesson(list.map((v) => v.inf), focus.length ? focus : ['presente'])}>{t('saveAsLesson', list.length)}</button>
         )}
       </div>
       <div className="filters">

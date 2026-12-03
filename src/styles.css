@@ -227,3 +227,11 @@ footer { margin-bottom: 8px; }
 .focus-card .chip .muted { font-size: 0.75em; margin-left: 2px; }
 .focus-card .chip.on .muted { color: inherit; opacity: 0.8; }
 .progress-card > button.primary { width: 100%; margin-top: 10px; }
+.secondary-btn { width: 100%; margin-top: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); border-radius: 999px; padding: 10px 14px; font-weight: 700; }
+.editor label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.editor input { width: 100%; }
+.hit-list { list-style: none; padding: 0; margin: 6px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.hit-list button { width: 100%; text-align: left; background: var(--card); border: none; border-bottom: 1px solid var(--line); padding: 10px 12px; }
+.hit-list li:last-child button { border-bottom: none; }
+.primary.wide { width: 100%; margin: 10px 0; }
+.segmented button { white-space: nowrap; }

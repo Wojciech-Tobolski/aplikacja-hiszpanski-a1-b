@@ -26,6 +26,7 @@ export default function App() {
   const [verb, setVerb] = useState(null)
   const [group, setGroup] = useState(null)
   const [preset, setPreset] = useState(null)
+  const [draft, setDraft] = useState(null)
 
   const go = (id) => {
     setTab(id)
@@ -81,10 +82,12 @@ export default function App() {
                 setLessonId={(id) => { setLessonId(id); window.scrollTo(0, 0) }}
                 onOpenVerb={openVerb}
                 onCards={(verbs) => { setCardsPreset({ verbs, key: Date.now() }); go('cards') }}
-                onDrill={(verbs, tense) => { setPreset({ verbs, tense, key: Date.now() }); go('drill') }}
+                onDrill={(verbs, tenses) => { setPreset({ verbs, tenses, key: Date.now() }); go('drill') }}
+                draft={draft}
+                clearDraft={() => setDraft(null)}
               />
             )}
-            {tab === 'verbs' && <VerbList onOpen={openVerb} {...progressApi} onDrill={(verbs, tenses) => { setPreset({ verbs, tenses, key: Date.now() }); go('drill') }} />}
+            {tab === 'verbs' && <VerbList onOpen={openVerb} {...progressApi} onDrill={(verbs, tenses) => { setPreset({ verbs, tenses, key: Date.now() }); go('drill') }} onSaveLesson={(verbs, tenses) => { setLessonId(null); setDraft({ verbs, tenses }); go('lessons') }} />}
             {tab === 'irregular' && (
               <Irregular
                 group={group}

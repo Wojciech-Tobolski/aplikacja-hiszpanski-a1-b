@@ -185,6 +185,29 @@ export function useProgress(user) {
   )
 
   const setCurrentLesson = useCallback((id) => update((p) => ({ ...p, currentLesson: id })), [update])
+  // Własne lekcje i wybrane czasy dla lekcji.
+  const saveCustomLesson = useCallback(
+    (lesson) =>
+      update((p) => {
+        const list = p.customLessons || []
+        const i = list.findIndex((l) => l.id === lesson.id)
+        return { ...p, customLessons: i < 0 ? [...list, lesson] : list.map((l) => (l.id === lesson.id ? lesson : l)) }
+      }),
+    [update],
+  )
+  const deleteCustomLesson = useCallback(
+    (id) =>
+      update((p) => ({
+        ...p,
+        customLessons: (p.customLessons || []).filter((l) => l.id !== id),
+        currentLesson: p.currentLesson === id ? null : p.currentLesson,
+      })),
+    [update],
+  )
+  const setLessonTenses = useCallback(
+    (id, tenses) => update((p) => ({ ...p, lessonTenses: { ...(p.lessonTenses || {}), [id]: tenses } })),
+    [update],
+  )
   const setFocusTenses = useCallback((ts) => update((p) => ({ ...p, focusTenses: ts })), [update])
   const setLevel = useCallback(
     (l) => {
@@ -194,7 +217,7 @@ export function useProgress(user) {
     [update],
   )
 
-  return { progress, level, sync, synced: sync.state === 'ok', rateCard, drillResult, setStatus, setTense, setTenses, setCurrentLesson, setLevel, setFocusTenses, focusTenses: progress.focusTenses || [] }
+  return { progress, level, sync, synced: sync.state === 'ok', rateCard, drillResult, setStatus, setTense, setTenses, setCurrentLesson, setLevel, setFocusTenses, focusTenses: progress.focusTenses || [], saveCustomLesson, deleteCustomLesson, setLessonTenses }
 }
 
 export const isDue = (card) => !card || card.due <= Date.now()
